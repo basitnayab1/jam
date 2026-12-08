@@ -1,6 +1,6 @@
 # QuickTV Pakage
 
-A static UK TV-package website for https://quicktvpakage.uk/, with ten editable homepage blocks, two original video guides, free stock scenery and SEO metadata.
+A static UK TV-package website for https://quicktvpakage.uk/, with ten editable homepage blocks, five dedicated navigation pages, two original video guides, free stock scenery and SEO metadata.
 
 ## Run locally
 
@@ -10,9 +10,13 @@ A static UK TV-package website for https://quicktvpakage.uk/, with ten editable 
 
 No Node dependencies need to be installed. Deploy the complete contents of `dist/` to static hosting. Hosting/DNS and Search Console configuration are not included in a Git push.
 
+## Vercel deployment
+
+The root `vercel.json` selects the Other framework preset, runs `npm run build` and publishes only `dist/` as static files. Keep the Vercel Root Directory at the repository root. The local `server.cjs` is a preview server and is not needed in production. If an earlier deployment shows `FUNCTION_INVOCATION_FAILED`, deploy the commit containing this configuration; an old deployment will keep its original settings.
+
 ## Edit block by block
 
-Each homepage section has its own file in `src/blocks/`. The order and SEO metadata are defined in `scripts/build.mjs`. Shared navigation/footer are in `src/shared/`. Run `npm run build` after editing source.
+Each homepage section has its own file in `src/blocks/`. Dedicated page templates are in `src/pages/`, with their URLs and SEO metadata in `src/pages.json`. The order and SEO metadata are defined in `scripts/build.mjs`. Shared navigation/footer are in `src/shared/`. Run `npm run build` after editing source.
 
 - `src/blocks/plans.html`: package copy and prices. Keep offer schema, video scripts and the comparison table consistent when changing prices.
 - `src/videos.json`: video titles, descriptions, dates and full transcripts.
@@ -33,3 +37,14 @@ Generated media is already committed. To regenerate the information guides, use 
 ## Template attribution
 
 Started from https://github.com/uisual/freebies (MIT). The original template CSS is retained as `dist/template-base.css` and restyled by the custom CSS. Licence retained in `LICENSE` and `dist/LICENSE.txt`. Original example folders remain local and are excluded from the project tree. Service reference: https://www.quicktvpackages.co.uk/; its code, tracking, logos and customer claims are not reused.
+
+
+## Navigation pages
+
+- /tv-packages/
+- /video-guides/
+- /your-device/
+- /how-it-works/
+- /faqs/
+
+These are distinct static pages with unique titles, descriptions, H1 headings, canonicals and breadcrumb schema. The sitemap contains eight pages including the homepage and two video-detail pages.

@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url><loc>https://quicktvpakage.uk/</loc></url>
+  <url><loc>https://quicktvpakage.uk/tv-packages/</loc></url>
+  <url><loc>https://quicktvpakage.uk/video-guides/</loc></url>
+  <url><loc>https://quicktvpakage.uk/your-device/</loc></url>
+  <url><loc>https://quicktvpakage.uk/how-it-works/</loc></url>
+  <url><loc>https://quicktvpakage.uk/faqs/</loc></url>
   <url><loc>https://quicktvpakage.uk/guides/choose-your-package/</loc><video:video><video:thumbnail_loc>https://quicktvpakage.uk/assets/videos/choose-your-package.jpg</video:thumbnail_loc><video:title>How to choose your QuickTV Pakage TV plan</video:title><video:description>A 24-second guide to QuickTV Pakage's four UK TV plans: £16 for 1 month of 4K, £45 for 6 months of 4K, £60 for 12 months of 4K, or £80 for 12 months of the 8K package.</video:description><video:content_loc>https://quicktvpakage.uk/assets/videos/choose-your-package.mp4</video:content_loc><video:duration>24</video:duration><video:publication_date>2026-12-08T00:00:00+05:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video></url>
   <url><loc>https://quicktvpakage.uk/guides/before-you-order/</loc><video:video><video:thumbnail_loc>https://quicktvpakage.uk/assets/videos/before-you-order.jpg</video:thumbnail_loc><video:title>Before you order: TV package setup checklist</video:title><video:description>A 24-second QuickTV Pakage checklist covering your device model, internet connection, content availability and the details to confirm on WhatsApp before ordering a TV package.</video:description><video:content_loc>https://quicktvpakage.uk/assets/videos/before-you-order.mp4</video:content_loc><video:duration>24</video:duration><video:publication_date>2026-12-08T00:00:00+05:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video></url>
 </urlset>

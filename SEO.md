@@ -49,3 +49,8 @@ Review date: 8 December 2026. Scope: source review and local browser checks of t
 - Organization: https://developers.google.com/search/docs/appearance/structured-data/organization
 - Video best practices: https://developers.google.com/search/docs/appearance/video
 - VideoObject: https://developers.google.com/search/docs/appearance/structured-data/video
+
+
+## Dedicated navigation pages
+
+Added five standalone pages: /tv-packages/, /video-guides/, /your-device/, /how-it-works/ and /faqs/. Each has unique metadata, one H1, a production canonical, breadcrumb schema and links to the shared navigation. The packages page includes the verified price offers; the video hub links to both transcript/watch pages. Header and footer links navigate between pages rather than homepage fragments. Sitemap now lists eight URLs. Local checks include all eight pages, links, fragment targets, unique IDs, assets and schema; mobile browser checks cover all five navigation pages, the package filter and FAQ expansion.

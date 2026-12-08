@@ -3,12 +3,19 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../dist');
-const pages=['index.html','guides/choose-your-package/index.html','guides/before-you-order/index.html'];
+const navPages=JSON.parse(await readFile(path.resolve(root,'../src/pages.json'),'utf8'));
+const pages=['index.html',...navPages.map(page=>`${page.slug}/index.html`),'guides/choose-your-package/index.html','guides/before-you-order/index.html'];
 const canonicals=new Set();
+const titles=new Set();
 for(const page of pages){
   const file=path.join(root,page),html=await readFile(file,'utf8');
   assert.equal([...html.matchAll(/<h1\b/gi)].length,1,`${page}: exactly one H1`);
   assert.equal([...html.matchAll(/<title>/gi)].length,1,`${page}: exactly one title`);
+  const pageTitle=html.match(/<title>(.*?)<\/title>/)?.[1];
+  assert(!titles.has(pageTitle),`${page}: unique title`);titles.add(pageTitle);
+  assert(!/\{\{[\w-]+\}\}/.test(html),`${page}: all block placeholders rendered`);
+  const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(match=>match[1]);
+  assert.equal(new Set(ids).size,ids.length,`${page}: unique element IDs`);
   const canonical=html.match(/rel="canonical" href="([^"]+)"/)?.[1];
   assert(canonical?.startsWith('https://quicktvpakage.uk/'),`${page}: production canonical`);
   assert(!canonicals.has(canonical),`${page}: unique canonical`);canonicals.add(canonical);
@@ -22,6 +29,11 @@ for(const page of pages){
     assert(video?.contentUrl&&video.thumbnailUrl&&video.uploadDate&&video.duration,`${page}: video metadata`);
     assert(video.transcript.length>200,`${page}: video transcript`);
   }
+  const nav=html.match(/<nav[^>]*id="navigation"[\s\S]*?<\/nav>/)?.[0];
+  assert(nav,`${page}: shared main navigation`);
+  for(const item of navPages)assert(nav.includes(`${item.slug}/`),`${page}: link to ${item.slug}`);
+  const active=page.startsWith('guides/')?'video-guides':page.split('/')[0];
+  if(active!=='index.html')assert(new RegExp(`href="[^"]*${active}/" aria-current="page"`).test(nav),`${page}: correct active navigation`);
   for(const match of html.matchAll(/(?:src|href|poster)="([^"?#]+)(?:[?#][^"]*)?"/g)){
     const value=match[1];if(/^(https?:|tel:|mailto:|data:)/.test(value))continue;
     let target=path.resolve(path.dirname(file),value);
@@ -32,6 +44,12 @@ for(const page of pages){
   for(const match of html.matchAll(/<a\b[^>]*data-chat="[^"]*"[^>]*>/g)){
     assert(match[0].includes('href="https://wa.me/447754271228?text='),`${page}: WhatsApp works without JS`);
   }
+  for(const match of html.matchAll(/href="([^"\s]*)#([^"\s]+)"/g)){
+    if(/^(https?:|tel:|mailto:)/.test(match[1]))continue;
+    const linkedPath=match[1]?path.resolve(path.dirname(file),match[1],'index.html'):file;
+    const linkedHtml=linkedPath===file?html:await readFile(linkedPath,'utf8');
+    assert(linkedHtml.includes(`id="${match[2]}"`),`${page}: valid anchor ${match[0]}`);
+  }
   console.log(`PASS ${page}: headings, metadata, schema, assets and order links`);
 }
 const home=await readFile(path.join(root,'index.html'),'utf8');
@@ -41,7 +59,7 @@ const cards=[...home.matchAll(/<article\b[^>]*data-quality="(4k|8k)"[\s\S]*?<\/a
 assert.equal(cards.length,4,'all four pricing plans');
 cards.forEach((card,i)=>{assert.equal(card[1],expected[i][0]);assert(card[0].includes('£'+expected[i][1]),'correct plan price');});
 const sitemap=await readFile(path.join(root,'sitemap.xml'),'utf8');
-assert.equal([...sitemap.matchAll(/<loc>/g)].length,3,'homepage and two guides in sitemap');
+assert.equal([...sitemap.matchAll(/<loc>/g)].length,8,'homepage, five navigation pages and two guides in sitemap');
 assert.equal([...sitemap.matchAll(/<video:video>/g)].length,2,'two video sitemap entries');
 assert((await readFile(path.join(root,'robots.txt'),'utf8')).includes('Sitemap: https://quicktvpakage.uk/sitemap.xml'),'production sitemap in robots');
 console.log('PASS pricing, blocks, sitemap and robots.txt');
