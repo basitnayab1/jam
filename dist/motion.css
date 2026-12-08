@@ -79,3 +79,10 @@ html{scroll-padding-top:122px}
 @media(max-width:1000px){.stack-sheet{width:calc(100% - 36px)}.stack-sheet .wrap{width:calc(100% - 56px)}.stack-sheet .experience{gap:35px}}
 @media(max-width:767px){.section-stack{padding:12px 0 20px}.stack-sheet{width:calc(100% - 28px);margin-bottom:24px}.stack-sheet-surface{border-radius:18px;box-shadow:0 12px 35px #0004}.stack-sheet .wrap{width:calc(100% - 40px)}.stack-sheet .section{padding-top:35px;padding-bottom:35px}.stack-sheet .experience{grid-template-columns:1fr;gap:30px;padding-top:24px;padding-bottom:35px}.stack-sheet .experience-art{height:360px}.stack-sheet .section-heading{margin-bottom:28px}}
 @media(prefers-reduced-motion:reduce){.stack-sheet{position:relative!important;top:auto!important}.stack-sheet-surface{transform:none!important}.stack-sheet-surface:after{opacity:0!important}}
+
+/* Native lift: works without JavaScript classes or hover-device detection. */
+:is(.plan,.video-card,.device-grid>article,.detail-grid>article,.intro-note,.message-example){--lift-glow:196,244,92;position:relative;transition:transform .28s cubic-bezier(.2,.7,.2,1),box-shadow .28s ease,border-color .28s ease;box-shadow:0 7px 18px #0005,0 2px 5px #0004}
+.plan.premium{--lift-glow:190,168,255}
+:is(.plan,.video-card,.device-grid>article,.detail-grid>article,.intro-note,.message-example):hover{transform:translate3d(0,-14px,0)!important;border-color:rgb(var(--lift-glow));box-shadow:0 34px 50px #000b,0 15px 25px rgba(var(--lift-glow),.2),0 0 0 1px rgba(var(--lift-glow),.18),inset 0 1px 0 #ffffff14;z-index:5}
+:is(.plan,.video-card,.device-grid>article,.detail-grid>article,.intro-note,.message-example):hover:after{opacity:1}
+@media(prefers-reduced-motion:reduce){:is(.plan,.video-card,.device-grid>article,.detail-grid>article,.intro-note,.message-example):hover{transform:none!important}}

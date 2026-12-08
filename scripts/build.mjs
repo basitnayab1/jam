@@ -1,6 +1,7 @@
 import {readFile, writeFile, mkdir} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {createHash} from 'node:crypto';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = file => readFile(path.join(root, file), 'utf8');
@@ -10,6 +11,7 @@ const title = '4K & 8K TV Packages UK | QuickTV Pakage';
 const description = 'Compare UK TV packages: 4K from £16 for 1 month, £45 for 6 months or £60 yearly. Explore the £80 yearly 8K plan and order with QuickTV Pakage on WhatsApp.';
 const videos = JSON.parse(await read('src/videos.json'));
 const pages = JSON.parse(await read('src/pages.json'));
+const motionVersion=createHash('sha256').update(await read('dist/motion.css')).update(await read('dist/motion.js')).digest('hex').slice(0,10);
 const escape = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const header = await read('src/shared/header.html');
 const footer = await read('src/shared/footer.html');
@@ -30,8 +32,8 @@ function head({pageTitle=title,pageDescription=description,url=origin+'/',image=
 <meta name="twitter:description" content="${escape(pageDescription)}"><meta name="twitter:image" content="${image}">
 <link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="${prefix}template-base.css"><link rel="stylesheet" href="${prefix}style.css"><link rel="stylesheet" href="${prefix}blocks.css"><link rel="stylesheet" href="${prefix}pages.css"><link rel="stylesheet" href="${prefix}motion.css">
-<script src="${prefix}app.js" defer></script><script src="${prefix}motion.js" defer></script>${jsonld(graph)}</head><body><a class="skip-link" href="#main">Skip to content</a>`;
+<link rel="stylesheet" href="${prefix}template-base.css"><link rel="stylesheet" href="${prefix}style.css"><link rel="stylesheet" href="${prefix}blocks.css"><link rel="stylesheet" href="${prefix}pages.css"><link rel="stylesheet" href="${prefix}motion.css?v=${motionVersion}">
+<script src="${prefix}app.js" defer></script><script src="${prefix}motion.js?v=${motionVersion}" defer></script>${jsonld(graph)}</head><body><a class="skip-link" href="#main">Skip to content</a>`;
 }
 function chatLinks(html) {
   return html.replace(/<a\b([^>]*?)data-chat="([^"]*)"([^>]*)>/g, (_,before,message,after) => {
