@@ -1,0 +1,19 @@
+# Original starter examples kept locally
+/align/
+/curve/
+/flow/
+/grid/
+/layer/
+/line/
+/point/
+/space/
+
+# Local-only files and secrets
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+*.zip
+.DS_Store
+Thumbs.db

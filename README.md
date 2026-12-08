@@ -1,29 +1,30 @@
-# Information
+# QuickTV Pakage
 
-Uisual is a collection of free landing page templates designed by Indonesian designer, [El Nino](https://github.com/elnino). There's no JS, only plain HTML and CSS. I'm creating Uisual as a portfolio to get a job, whether it's freelance, part-time, full-time, or contract. If you're interested in hiring me, feel free to [send me an email](mailto:elnino@uisual.com).
+Custom responsive TV-package website, saved locally as requested.
 
-## How to Use
+## Preview
 
-It's plain HTML and CSS really. You don't need to install or learn any frameworks. As long as you know how to edit HTML and CSS, you can start customizing our templates right away. We made our templates black and white for a reason, so you can customize them the way you want more easily. Think of it as a wireframe. Change the images, copy, typefaces, etc. Add some background colors, gradients, box shadows, etc. We use CSS variables of course.
+Run `npm start` in this folder and open http://127.0.0.1:4173. No dependency installation or build is needed. You can also open `dist/index.html` directly.
 
-## Questions Answered
+Upload the contents of `dist/` to any static web host to publish.
 
-#### Why are your templates so bland?
+## Edit
 
-Think of it as a wireframe. It's black and white because we want you to customize it yourself. You need some creativity to combine colors, typefaces, box shadows, etc. Play around, make it yours.
+- `dist/index.html`: content, prices, WhatsApp order messages, phone number.
+- `dist/style.css`: custom navy/lime visual design and responsive layouts.
+- `dist/app.js`: WhatsApp link generation, plan filter, mobile navigation.
+- `dist/assets/`: locally saved photographs and favicon.
 
-#### Are your templates responsive?
+Prices: £16/1 month 4K; £45/6 months 4K; £60/12 months 4K; £80/12 months 8K. All orders go to +44 7754 271228 via WhatsApp. There is no checkout/payment collection or backend; payment and availability are discussed on WhatsApp.
 
-Yes, we designed our templates responsively (320px, 768px, 1024px, and 1200px).
+## Sources
 
-#### Can I sell products with your templates?
+Cloned https://github.com/uisual/freebies as the requested GitHub starting repository. Its `space` template and CSS form the baseline; `dist/template-base.css` is retained from that template and overridden by the custom stylesheet. Original template examples are retained locally and excluded from this repository. MIT license retained in `LICENSE`.
 
-Yes, you can sell apps, ebooks, extensions, etc.
+Reference for service type: https://www.quicktvpackages.co.uk/. Brand, copy and layout are newly adapted; original site source, analytics and logos are not reused.
 
-#### Do I need to credit you?
+Landscape photographs: Unsplash assets `photo-1464822759023-fed622ff2c3b` and `photo-1500530855697-b586d89ba3ee`. Google Fonts: DM Sans and Manrope (system fallback available).
 
-No, but that would be cool.
+Confirm actual channel availability, device compatibility, fulfilment and terms before publishing commercial offers. The site does not claim an unverified channel count, customer reviews or activation time. The selected name is a working brand; availability has not been checked.
 
-## What's Next
-
-We plan to add more templates, new template every week. Visit [Uisual](https://uisual.com) for an update. If you like our templates, please spread the word. If you need a custom landing page, you can [hire us](mailto:studio@uisual.com).
+Production domain: https://quicktvpakage.uk/ (purchased by owner; hosting/DNS connection pending).
