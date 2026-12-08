@@ -30,8 +30,8 @@ function head({pageTitle=title,pageDescription=description,url=origin+'/',image=
 <meta name="twitter:description" content="${escape(pageDescription)}"><meta name="twitter:image" content="${image}">
 <link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="${prefix}template-base.css"><link rel="stylesheet" href="${prefix}style.css"><link rel="stylesheet" href="${prefix}blocks.css"><link rel="stylesheet" href="${prefix}pages.css">
-<script src="${prefix}app.js" defer></script>${jsonld(graph)}</head><body><a class="skip-link" href="#main">Skip to content</a>`;
+<link rel="stylesheet" href="${prefix}template-base.css"><link rel="stylesheet" href="${prefix}style.css"><link rel="stylesheet" href="${prefix}blocks.css"><link rel="stylesheet" href="${prefix}pages.css"><link rel="stylesheet" href="${prefix}motion.css">
+<script src="${prefix}app.js" defer></script><script src="${prefix}motion.js" defer></script>${jsonld(graph)}</head><body><a class="skip-link" href="#main">Skip to content</a>`;
 }
 function chatLinks(html) {
   return html.replace(/<a\b([^>]*?)data-chat="([^"]*)"([^>]*)>/g, (_,before,message,after) => {

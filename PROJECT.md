@@ -48,3 +48,8 @@ Started from https://github.com/uisual/freebies (MIT). The original template CSS
 - /faqs/
 
 These are distinct static pages with unique titles, descriptions, H1 headings, canonicals and breadcrumb schema. The sitemap contains eight pages including the homepage and two video-detail pages.
+
+
+## Motion and header
+
+Shared effects are in dist/motion.css and dist/motion.js. The header is sticky and includes reading progress and a back-to-top button. Cards use CSS perspective for mouse tilt and glow on desktop; the hero uses subtle parallax. Sections reveal as they enter the viewport. Touch screens do not use pointer tilt, and reduced-motion preferences disable the entrance/hover motion. Content remains visible when JavaScript is unavailable. No animation library or extra runtime dependency is required.
