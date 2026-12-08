@@ -1,0 +1,52 @@
+/* New sections: video guides, comparison, devices and video watch pages. */
+.tv-picture>.scenic-video{width:100%;height:100%;object-fit:cover;filter:brightness(.72);aspect-ratio:auto}
+.experience-art>.scenic-video{width:100%;height:100%;object-fit:cover;aspect-ratio:auto}
+.scenic-toggle{position:absolute;top:52px;right:16px;z-index:3;border:1px solid #d6e0d575;border-radius:20px;background:#0a1016d9;color:#eff7e9;padding:6px 12px;font:500 12px/1.5 var(--font);cursor:pointer;backdrop-filter:blur(8px)}
+.experience-art>.scenic-toggle{top:auto;bottom:16px;right:16px}.tv-picture:after,.experience-art:after{pointer-events:none}
+.tv-caption,.art-overlay,.art-badge{pointer-events:none}
+.hero h1{font-size:clamp(39px,4.1vw,58px);letter-spacing:-2.6px}
+.hero-copy{min-width:0}.hero h1 em{display:inline-block;max-width:100%}
+.tv-caption .screen-title{font:750 39px/1.12 Manrope,sans-serif;letter-spacing:-1px;color:var(--text);margin:11px 0}
+.section-intro{max-width:355px;font-size:16px;line-height:1.85}
+.video-section{padding-top:25px}.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.video-card{overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#111b23}
+.video-player{background:#0a1016;border-bottom:1px solid var(--line)}
+video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#0a1016;color:var(--text)}
+video::cue{background:#0a1016eb;color:#fff;font:16px/1.4 sans-serif}
+@media(max-width:560px){video::cue{font-size:12px}}
+.video-card-copy{padding:27px 28px 30px}.video-label{font-size:12px;letter-spacing:1.2px;color:var(--lime);font-weight:600}
+.video-card h3{font-size:24px;margin:11px 0 14px}.video-card p{font-size:16px;line-height:1.8;margin-bottom:20px}
+.media-note{font-size:13px;line-height:1.8;color:#9aaab6;margin-top:20px;max-width:900px}
+.comparison-section{background:#101820;border-block:1px solid var(--line)}
+.comparison-table-wrap{overflow:auto;border:1px solid #35424c;border-radius:12px}
+.comparison-table{width:100%;border-collapse:collapse;min-width:640px;text-align:left;background:#111c24}
+.comparison-table caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.comparison-table th,.comparison-table td{padding:22px 27px;font-size:15px;border-bottom:1px solid #2a3944;line-height:1.7}
+.comparison-table thead{background:#1b2924}.comparison-table thead th{font-size:16px;color:var(--lime)}
+.comparison-table tbody th{color:#d6e0e6;font-weight:500;width:32%}.comparison-table td{color:#b4c1cb}
+.comparison-table tr:last-child td,.comparison-table tr:last-child th{border-bottom:0}
+.comparison-footnote{display:flex;align-items:flex-start;gap:15px;margin-top:25px}
+.note-icon{border:1px solid #5f7650;color:var(--lime);width:26px;height:26px;flex-shrink:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px}
+.comparison-footnote p{font-size:14px;line-height:1.9;max-width:1010px}
+.device-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.device-grid article{padding:30px 27px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(140deg,#17232b,#101820)}
+.device-symbol{display:flex;align-items:center;justify-content:center;width:54px;height:54px;background:#243321;border-radius:12px;color:var(--lime);font-size:31px;margin-bottom:27px}
+.device-grid h3{font-size:20px;margin-bottom:16px}.device-grid p{font-size:15px;line-height:1.9;margin-bottom:25px}.device-grid .text-link{font-size:14px}
+.guide-page{padding-top:35px;padding-bottom:70px}.breadcrumbs{display:flex;align-items:center;gap:14px;font-size:14px;margin-bottom:45px;color:#a7b7c2}
+.breadcrumbs a:hover{color:var(--lime)}.guide-page h1{font-size:clamp(34px,4vw,54px);letter-spacing:-2px;line-height:1.2;max-width:950px}
+.guide-page .eyebrow{font-size:12px;letter-spacing:1.5px}.guide-lead{font-size:18px;line-height:1.8;max-width:880px;margin:24px 0 32px}
+.guide-player{max-width:1000px;border:1px solid #3b4a54;border-radius:12px;overflow:hidden}
+.guide-transcript{max-width:900px;padding-top:70px}.guide-transcript h2{font-size:33px;margin-bottom:35px}
+.guide-transcript article{display:flex;gap:26px;padding:24px 0;border-top:1px solid var(--line)}
+.transcript-time{font-size:14px;font-variant-numeric:tabular-nums;color:var(--lime);padding-top:4px}
+.guide-transcript h3{font-size:20px;margin-bottom:10px}.guide-transcript p{font-size:16px;line-height:1.9}
+.guide-next{display:flex;align-items:flex-start;justify-content:space-between;gap:30px;padding:35px;margin-top:45px;border:1px solid #3b4c2d;background:#162119;border-radius:12px}
+.guide-next h2{font-size:27px}.guide-next p{font-size:16px;margin-top:14px}.guide-actions{display:flex;flex-direction:column;gap:20px;align-items:flex-start;max-width:350px}
+.guide-actions .text-link{font-size:14px;line-height:1.7}
+/* Readable task-critical package and navigation text. */
+nav a,.plan-filter button,.plan .button,.plan ul,.duration,.price>span,.heading-aside p,.faq-list p,.feature-row p,.steps p,.footer-main>div>a:not(.brand){font-size:14px}
+.plan ul{line-height:2.2}.billing{font-size:12px;white-space:normal}.pricing-note{font-size:13px}.plan .button{white-space:normal;line-height:1.5}
+.feature-row h3{font-size:17px}.steps h3{font-size:20px}
+@media(max-width:1100px){nav{gap:18px}nav a{font-size:13px}.hero h1{font-size:45px;letter-spacing:-2px}.tv-caption .screen-title{font-size:32px}.plan ul{font-size:12px}.device-grid{gap:16px}.device-grid article{padding:25px 21px}.device-grid h3{font-size:18px}.device-grid p{font-size:14px}}
+@media(max-width:800px){.hero h1{font-size:56px;letter-spacing:-2.6px}.tv-caption .screen-title{font-size:40px}.section-intro{max-width:280px;font-size:14px}.video-grid{gap:18px}.video-card-copy{padding:23px 21px}.video-card h3{font-size:22px}.video-card p{font-size:14px}.video-card .text-link{font-size:13px}.device-grid{grid-template-columns:1fr}.device-grid article{padding:28px;display:block}.device-symbol{margin-bottom:20px}.device-grid h3{font-size:22px}.device-grid p{font-size:16px}.plan ul{font-size:14px}.guide-next{display:block}.guide-actions{margin-top:26px}.guide-lead{font-size:16px}}
+@media(max-width:560px){.hero h1{font-size:clamp(35px,9.3vw,49px);letter-spacing:-1.8px}.hero h1 em{font-size:.94em}.hero .eyebrow{font-size:9px;letter-spacing:1px}.hero-copy>p{font-size:16px}.hero-actions .button,.hero-actions .text-link{font-size:13px}.tv-caption .screen-title{font-size:28px}.section-intro{max-width:none;margin-top:22px;font-size:16px}.video-section{padding-top:0}.video-grid{grid-template-columns:1fr;gap:25px}.video-card-copy{padding:25px}.video-card h3{font-size:23px}.video-card p{font-size:16px}.video-card .text-link{font-size:14px}.media-note{font-size:13px}.comparison-table th,.comparison-table td{padding:18px 20px;font-size:14px}.comparison-table{min-width:580px}.comparison-section .section-heading{margin-bottom:30px}.comparison-footnote p{font-size:14px}.device-grid article{padding:27px}.device-grid p{font-size:15px}.device-grid h3{font-size:21px}.guide-page{padding-top:22px}.breadcrumbs{margin-bottom:33px;font-size:13px}.guide-page h1{font-size:36px;letter-spacing:-1.4px}.guide-page .eyebrow{font-size:10px}.guide-lead{font-size:16px}.guide-transcript{padding-top:45px}.guide-transcript h2{font-size:29px}.guide-transcript article{gap:17px}.guide-transcript h3{font-size:18px}.guide-transcript p{font-size:15px}.guide-next{padding:26px}.guide-next h2{font-size:26px}.guide-actions .button{font-size:13px}.plan ul,.plan .button,.plan-filter button{font-size:14px}}

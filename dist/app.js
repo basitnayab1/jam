@@ -22,3 +22,15 @@ document.querySelectorAll('[data-filter]').forEach(button => button.addEventList
   document.querySelectorAll('[data-quality]').forEach(plan => {plan.hidden = button.dataset.filter !== 'all' && plan.dataset.quality !== button.dataset.filter;});
 }));
 document.querySelector('#year').textContent = new Date().getFullYear();
+
+document.querySelectorAll('[data-scenic]').forEach(button => {
+  const video = button.parentElement.querySelector('.scenic-video');
+  const reset = () => {button.setAttribute('aria-pressed', 'false');button.setAttribute('aria-label', button.dataset.playLabel);button.textContent = '▶ Play scenery';};
+  button.addEventListener('click', async () => {
+    if (!video.paused) {video.pause();reset();return;}
+    try {await video.play();button.setAttribute('aria-pressed', 'true');button.setAttribute('aria-label', 'Pause scenery');button.textContent = 'Ⅱ Pause scenery';}
+    catch {reset();button.textContent = 'Retry scenery';}
+  });
+  video.addEventListener('pause', reset);
+  document.addEventListener('visibilitychange', () => {if(document.hidden)video.pause();});
+});

@@ -1,30 +1,35 @@
 # QuickTV Pakage
 
-Custom responsive TV-package website, saved locally as requested.
+A static UK TV-package website for https://quicktvpakage.uk/, with ten editable homepage blocks, two original video guides, free stock scenery and SEO metadata.
 
-## Preview
+## Run locally
 
-Run `npm start` in this folder and open http://127.0.0.1:4173. No dependency installation or build is needed. You can also open `dist/index.html` directly.
+- `npm start` — preview at http://127.0.0.1:4173.
+- `npm run build` — assemble HTML, guide pages, schema, robots and sitemap from source.
+- `npm run check` — verify JavaScript, metadata, headings, schema, assets and package prices.
 
-Upload the contents of `dist/` to any static web host to publish.
+No Node dependencies need to be installed. Deploy the complete contents of `dist/` to static hosting. Hosting/DNS and Search Console configuration are not included in a Git push.
 
-## Edit
+## Edit block by block
 
-- `dist/index.html`: content, prices, WhatsApp order messages, phone number.
-- `dist/style.css`: custom navy/lime visual design and responsive layouts.
-- `dist/app.js`: WhatsApp link generation, plan filter, mobile navigation.
-- `dist/assets/`: locally saved photographs and favicon.
+Each homepage section has its own file in `src/blocks/`. The order and SEO metadata are defined in `scripts/build.mjs`. Shared navigation/footer are in `src/shared/`. Run `npm run build` after editing source.
 
-Prices: £16/1 month 4K; £45/6 months 4K; £60/12 months 4K; £80/12 months 8K. All orders go to +44 7754 271228 via WhatsApp. There is no checkout/payment collection or backend; payment and availability are discussed on WhatsApp.
+- `src/blocks/plans.html`: package copy and prices. Keep offer schema, video scripts and the comparison table consistent when changing prices.
+- `src/videos.json`: video titles, descriptions, dates and full transcripts.
+- `dist/style.css` and `dist/blocks.css`: theme and responsive layouts.
+- `dist/app.js`: filters, mobile menu, WhatsApp links and scenery playback.
+- `dist/assets/videos/`: committed MP4s, thumbnails and WebVTT captions.
+- `SEO.md`: implemented checks, launch dependencies and next steps.
+- `MEDIA-SOURCES.md`: footage sources and licences.
 
-## Sources
+The four plans are £16/1 month 4K, £45/6 months 4K, £60/12 months 4K and £80/12 months 8K. WhatsApp orders go to +44 7754 271228. There is no payment-processing backend.
 
-Cloned https://github.com/uisual/freebies as the requested GitHub starting repository. Its `space` template and CSS form the baseline; `dist/template-base.css` is retained from that template and overridden by the custom stylesheet. Original template examples are retained locally and excluded from this repository. MIT license retained in `LICENSE`.
+## Video assets
 
-Reference for service type: https://www.quicktvpackages.co.uk/. Brand, copy and layout are newly adapted; original site source, analytics and logos are not reused.
+The two landscape clips are free Mixkit stock footage, trimmed and compressed for website use. No Magnific service or paid asset was used. The separate 24-second information guides are original locally rendered motion graphics, with captions and transcripts.
 
-Landscape photographs: Unsplash assets `photo-1464822759023-fed622ff2c3b` and `photo-1500530855697-b586d89ba3ee`. Google Fonts: DM Sans and Manrope (system fallback available).
+Generated media is already committed. To regenerate the information guides, use Python with Pillow and FFmpeg (`imageio-ffmpeg` is an optional fallback), then run `npm run render:videos`. This also refreshes guide captions/posters and the social preview. See `scripts/render-guides.py`.
 
-Confirm actual channel availability, device compatibility, fulfilment and terms before publishing commercial offers. The site does not claim an unverified channel count, customer reviews or activation time. The selected name is a working brand; availability has not been checked.
+## Template attribution
 
-Production domain: https://quicktvpakage.uk/ (purchased by owner; hosting/DNS connection pending).
+Started from https://github.com/uisual/freebies (MIT). The original template CSS is retained as `dist/template-base.css` and restyled by the custom CSS. Licence retained in `LICENSE` and `dist/LICENSE.txt`. Original example folders remain local and are excluded from the project tree. Service reference: https://www.quicktvpackages.co.uk/; its code, tracking, logos and customer claims are not reused.

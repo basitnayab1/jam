@@ -1,0 +1,32 @@
+[
+  {
+    "slug": "choose-your-package",
+    "name": "How to choose your QuickTV Pakage TV plan",
+    "heading": "Choose your TV package.",
+    "seoDescription": "Watch a short guide to QuickTV Pakage's UK TV plans. Compare 1, 6 and 12-month 4K prices and the yearly 8K option, with captions and a transcript.",
+    "description": "A 24-second guide to QuickTV Pakage's four UK TV plans: £16 for 1 month of 4K, £45 for 6 months of 4K, £60 for 12 months of 4K, or £80 for 12 months of the 8K package.",
+    "duration": "PT24S",
+    "uploadDate": "2026-12-08T00:00:00+05:00",
+    "transcript": [
+      {"time": "00:00", "title": "Find your fit", "text": "Compare the package quality, duration and total price before choosing. This guide describes the listed plans; it does not demonstrate streaming content."},
+      {"time": "00:06", "title": "Compare the 4K plans", "text": "The 4K plans cost £16 for 1 month, £45 for 6 months, or £60 for 12 months. The 12-month 4K plan is equivalent to £5 per month, paid as the £60 package price."},
+      {"time": "00:12", "title": "Consider the 8K option", "text": "The 8K package costs £80 for 12 months. Actual resolution depends on compatible hardware, your connection and available source content. Confirm these details before ordering."},
+      {"time": "00:18", "title": "Ask, then order", "text": "Choose a package and message +44 7754 271228 on WhatsApp. Confirm device compatibility, content, payment and terms before paying."}
+    ]
+  },
+  {
+    "slug": "before-you-order",
+    "name": "Before you order: TV package setup checklist",
+    "heading": "Get ready for your TV package.",
+    "seoDescription": "Check your device, connection and package details before ordering. Watch the QuickTV Pakage setup checklist with English captions and a transcript.",
+    "description": "A 24-second QuickTV Pakage checklist covering your device model, internet connection, content availability and the details to confirm on WhatsApp before ordering a TV package.",
+    "duration": "PT24S",
+    "uploadDate": "2026-12-08T00:00:00+05:00",
+    "transcript": [
+      {"time": "00:00", "title": "Start with your device", "text": "Find the brand and exact model of your TV or streaming device. Share these details with QuickTV Pakage before buying."},
+      {"time": "00:06", "title": "Check your connection", "text": "Ask about the connection requirements for your chosen package. Wi-Fi conditions, available bandwidth and other devices using your network can affect playback."},
+      {"time": "00:12", "title": "Know what is included", "text": "Request the current content list, supported app, permitted connections and actual output resolution. Do not assume that a package works on every device."},
+      {"time": "00:18", "title": "Confirm before payment", "text": "Message +44 7754 271228 to confirm availability, setup, payment and service terms. Do not send account passwords or payment-card details in a support enquiry."}
+    ]
+  }
+]
