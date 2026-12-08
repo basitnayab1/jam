@@ -8,10 +8,12 @@ const read = file => readFile(path.join(root, file), 'utf8');
 const write = (file, value) => writeFile(path.join(root, file), value, 'utf8');
 const origin = 'https://quicktvpakage.uk';
 const title = '4K & 8K TV Packages UK | QuickTV Pakage';
-const description = 'Compare UK TV packages: 4K from £16 for 1 month, £45 for 6 months or £60 yearly. Explore the £80 yearly 8K plan and order with QuickTV Pakage on WhatsApp.';
+const description = 'Compare UK TV packages: 4K from Â£16 for 1 month, Â£45 for 6 months or Â£60 yearly. Explore the Â£80 yearly 8K plan and order with QuickTV Pakage on WhatsApp.';
 const videos = JSON.parse(await read('src/videos.json'));
 const pages = JSON.parse(await read('src/pages.json'));
-const motionVersion=createHash('sha256').update(await read('dist/motion.css')).update(await read('dist/motion.js')).digest('hex').slice(0,10);
+const movies=JSON.parse(await read('src/movies.json'));
+await write('dist/cinema.js',(await read('src/cinema.js')).replace('__MOVIES__',JSON.stringify(movies)));
+const motionVersion=createHash('sha256').update(await read('dist/motion.css')).update(await read('dist/motion.js')).update(await read('dist/cinema.css')).update(await read('dist/cinema.js')).digest('hex').slice(0,10);
 const escape = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const header = await read('src/shared/header.html');
 const footer = await read('src/shared/footer.html');
@@ -33,7 +35,7 @@ function head({pageTitle=title,pageDescription=description,url=origin+'/',image=
 <link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${prefix}template-base.css"><link rel="stylesheet" href="${prefix}style.css"><link rel="stylesheet" href="${prefix}blocks.css"><link rel="stylesheet" href="${prefix}pages.css"><link rel="stylesheet" href="${prefix}motion.css?v=${motionVersion}">
-<script src="${prefix}app.js" defer></script><script src="${prefix}motion.js?v=${motionVersion}" defer></script>${jsonld(graph)}</head><body><a class="skip-link" href="#main">Skip to content</a>`;
+<link rel="stylesheet" href="${prefix}cinema.css?v=${motionVersion}"><script src="${prefix}cinema.js?v=${motionVersion}" defer></script><script src="${prefix}app.js" defer></script><script src="${prefix}motion.js?v=${motionVersion}" defer></script>${jsonld(graph)}</head><body><a class="skip-link" href="#main">Skip to content</a>`;
 }
 function chatLinks(html) {
   return html.replace(/<a\b([^>]*?)data-chat="([^"]*)"([^>]*)>/g, (_,before,message,after) => {
@@ -54,7 +56,7 @@ function blockAt(html,prefix) {
 }
 const offers = [['4K 1 month',16,'1-month 4K TV package'],['4K 6 months',45,'6-month 4K TV package'],['4K 12 months',60,'12-month 4K TV package'],['8K 12 months',80,'12-month 8K TV package']].map(([name,price,note])=>({'@type':'Offer',name,price,priceCurrency:'GBP',url:origin+'/tv-packages/#plans',description:note,seller:{'@id':org['@id']}}));
 const homeGraph = [org,website,{'@type':'WebPage','@id':origin+'/#webpage',url:origin+'/',name:title,description,inLanguage:'en-GB',isPartOf:{'@id':website['@id']},about:{'@id':origin+'/#service'}},{'@type':'Service','@id':origin+'/#service',name:'QuickTV Pakage TV packages',serviceType:'4K and 8K TV subscription packages',provider:{'@id':org['@id']},areaServed:{'@type':'Country',name:'United Kingdom'},offers}];
-const order = ['hero','quality-strip','plans','videos','compare','devices','experience','setup','faq','closing'];
+const order = ['hero','quality-strip','cinema','plans','videos','compare','devices','experience','setup','faq','closing'];
 const blocksByName = {};
 for(const name of order) {
   let block = await read(`src/blocks/${name}.html`);
@@ -95,7 +97,7 @@ for(const video of videos) {
   const other=videos.find(x=>x.slug!==video.slug);
   const main=`<main id="main" class="wrap guide-page">
 <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../">Home</a><span aria-hidden="true">/</span><a href="../../video-guides/">Video guides</a></nav>
-<div class="eyebrow">QUICKTV PAKAGE VIDEO GUIDE · 24 SECONDS</div><h1>${escape(video.heading)}</h1><p class="guide-lead">${escape(video.description)}</p>
+<div class="eyebrow">QUICKTV PAKAGE VIDEO GUIDE Â· 24 SECONDS</div><h1>${escape(video.heading)}</h1><p class="guide-lead">${escape(video.description)}</p>
 <div class="guide-player"><video autoplay muted loop controls playsinline preload="auto" width="1280" height="720" poster="${prefix}assets/videos/${video.slug}.jpg" aria-label="${escape(video.name)}"><source src="${prefix}assets/videos/${video.slug}.mp4" type="video/mp4"><track kind="captions" src="${prefix}assets/videos/${video.slug}.vtt" srclang="en" label="English">Your browser does not support embedded video. <a href="${prefix}assets/videos/${video.slug}.mp4">Open the MP4 guide</a>.</video></div>
 <p class="media-note">An original QuickTV Pakage guide. No audio; English captions and the complete transcript are provided below.</p>
 <section class="guide-transcript" aria-labelledby="transcript-title"><div class="eyebrow">READ AT YOUR OWN PACE</div><h2 id="transcript-title">The full transcript</h2>${video.transcript.map(entry=>`<article><span class="transcript-time">${entry.time}</span><div><h3>${escape(entry.title)}</h3><p>${escape(entry.text)}</p></div></article>`).join('')}</section>

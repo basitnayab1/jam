@@ -25,3 +25,23 @@ Both item pages explicitly identify the **Mixkit Stock Video Free License** and 
 - Website favicon, share image and guide posters: created for this project.
 - Fonts: Google Fonts DM Sans and Manrope on the website; Windows Segoe UI used to render the information guides.
 - Original CSS template: https://github.com/uisual/freebies, MIT; licence retained.
+
+
+## Cinema movie artwork (8 December 2026)
+
+Actual film posters downloaded from TMDB's image CDN; no AI recreations or stock stand-ins. Artwork remains copyrighted by its respective film rights holders. This is a movie inspiration showcase; inclusion does not assert subscription availability.
+
+| Local file | Source |
+| --- | --- |
+| dune.jpg | https://image.tmdb.org/t/p/w500/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg |
+| interstellar.jpg | https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg |
+| barbie.jpg | https://image.tmdb.org/t/p/w500/iuFNMS8U5cb6xfzi51Dbkovj7vM.jpg |
+| oppenheimer.jpg | https://image.tmdb.org/t/p/w500/ptpr0kGAckfQkJeJIt8st5dglvd.jpg |
+| inception.jpg | https://image.tmdb.org/t/p/w500/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg |
+| batman.jpg | https://image.tmdb.org/t/p/w500/74xTEgt7R36Fpooo50r9T25onhq.jpg |
+| spiderverse.jpg | https://image.tmdb.org/t/p/w500/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg |
+| avatar.jpg | https://image.tmdb.org/t/p/w500/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg |
+| interstellar-wide.jpg | https://image.tmdb.org/t/p/w1280/xJHokMbljvjADYdit5fK5VQsXEG.jpg |
+| inception-wide.jpg | https://image.tmdb.org/t/p/w1280/s3TBrRGB1iav7gFOCNx3H31MoES.jpg |
+
+Reference recording reviewed at 10 frames per second (one frame every 0.1 seconds). The new cinema block includes two opposite-direction seamless poster rows, pause/resume, hover lift and shadow, an automatically rotating featured title, title-specific WhatsApp enquiries, and a horizontally scrollable ranked movie shelf. Reduced-motion settings disable automatic motion.

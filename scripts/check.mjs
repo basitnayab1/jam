@@ -53,7 +53,7 @@ for(const page of pages){
   console.log(`PASS ${page}: headings, metadata, schema, assets and order links`);
 }
 const home=await readFile(path.join(root,'index.html'),'utf8');
-assert.equal([...home.matchAll(/data-block="/g)].length,10,'10 homepage blocks');
+assert.equal([...home.matchAll(/data-block="/g)].length,11,'11 homepage blocks');
 const expected=[['4k','16'],['4k','45'],['4k','60'],['8k','80']];
 const cards=[...home.matchAll(/<article\b[^>]*data-quality="(4k|8k)"[\s\S]*?<\/article>/g)];
 assert.equal(cards.length,4,'all four pricing plans');
@@ -63,3 +63,12 @@ assert.equal([...sitemap.matchAll(/<loc>/g)].length,8,'homepage, five navigation
 assert.equal([...sitemap.matchAll(/<video:video>/g)].length,2,'two video sitemap entries');
 assert((await readFile(path.join(root,'robots.txt'),'utf8')).includes('Sitemap: https://quicktvpakage.uk/sitemap.xml'),'production sitemap in robots');
 console.log('PASS pricing, blocks, sitemap and robots.txt');
+
+const movies=JSON.parse(await readFile(path.resolve(root,'../src/movies.json'),'utf8'));
+for(const movie of movies){
+ for(const asset of new Set([movie.id,movie.wide])){
+  const image=await readFile(path.join(root,`assets/movies/${asset}.jpg`));
+  assert(image.length>10000&&image[0]===255&&image[1]===216,`${movie.title}: valid poster and featured artwork`);
+ }
+}
+console.log('PASS movie posters and dynamic featured artwork');
