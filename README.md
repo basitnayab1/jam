@@ -10,6 +10,10 @@ A static UK TV-package website for https://quicktvpakage.uk/, with ten editable 
 
 No Node dependencies need to be installed. Deploy the complete contents of `dist/` to static hosting. Hosting/DNS and Search Console configuration are not included in a Git push.
 
+## Vercel deployment
+
+The root `vercel.json` selects the Other framework preset, runs `npm run build` and publishes only `dist/` as static files. Keep the Vercel Root Directory at the repository root. The local `server.cjs` is a preview server and is not needed in production. If an earlier deployment shows `FUNCTION_INVOCATION_FAILED`, deploy the commit containing this configuration; an old deployment will keep its original settings.
+
 ## Edit block by block
 
 Each homepage section has its own file in `src/blocks/`. The order and SEO metadata are defined in `scripts/build.mjs`. Shared navigation/footer are in `src/shared/`. Run `npm run build` after editing source.
