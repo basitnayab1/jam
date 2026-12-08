@@ -25,12 +25,31 @@ document.querySelector('#year').textContent = new Date().getFullYear();
 
 document.querySelectorAll('[data-scenic]').forEach(button => {
   const video = button.parentElement.querySelector('.scenic-video');
-  const reset = () => {button.setAttribute('aria-pressed', 'false');button.setAttribute('aria-label', button.dataset.playLabel);button.textContent = '▶ Play scenery';};
+  const sync = () => {
+    button.setAttribute('aria-pressed', String(!video.paused));
+    button.setAttribute('aria-label', video.paused ? button.dataset.playLabel : 'Pause scenery');
+    button.textContent = video.paused ? '▶ Play scenery' : 'Ⅱ Pause scenery';
+  };
   button.addEventListener('click', async () => {
-    if (!video.paused) {video.pause();reset();return;}
-    try {await video.play();button.setAttribute('aria-pressed', 'true');button.setAttribute('aria-label', 'Pause scenery');button.textContent = 'Ⅱ Pause scenery';}
-    catch {reset();button.textContent = 'Retry scenery';}
+    if (!video.paused) {video.pause();return;}
+    try {await video.play();} catch {sync();}
   });
-  video.addEventListener('pause', reset);
-  document.addEventListener('visibilitychange', () => {if(document.hidden)video.pause();});
+  video.addEventListener('play', sync);
+  video.addEventListener('pause', sync);
+  sync();
+});
+
+const videos = document.querySelectorAll('video[autoplay]');
+const resumeOnReturn = new Set();
+videos.forEach(video => {
+  video.muted = true;
+  video.play().catch(() => {});
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    videos.forEach(video => {if (!video.paused) {resumeOnReturn.add(video);video.pause();}});
+  } else {
+    resumeOnReturn.forEach(video => {video.play().catch(() => {});});
+    resumeOnReturn.clear();
+  }
 });

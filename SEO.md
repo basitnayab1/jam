@@ -12,7 +12,7 @@ Review date: 8 December 2026. Scope: source review and local browser checks of t
 - Open Graph and Twitter preview metadata with a locally generated share image.
 - `robots.txt` allowing public content and declaring the XML sitemap. Sitemap includes the homepage and two primary video watch pages, with video extensions.
 - Each original guide has a dedicated watch page, native video, poster, captions, full visible transcript and VideoObject JSON-LD.
-- Two free, licensed Mixkit scenery clips are compressed to 10 seconds each, silent and opt-in. Guide videos use `preload="none"` on the homepage. No autoplaying audio or third-party video trackers.
+- Two free, licensed Mixkit scenery clips are compressed to 10 seconds each, silent and autoplaying on repeat, as requested by the owner. Guide videos also autoplay muted and loop. Pause controls remain available; paused videos stay paused until resumed by the visitor. No autoplaying audio or third-party video trackers.
 - Video dimensions/aspect ratios reserve layout space. Local server supports correct video/VTT MIME types, HEAD requests and byte ranges for seeking.
 - Local checks cover headings, canonicals, schema JSON, prices, internal assets, order links, robots/sitemap, HTTP routes and video playback. No field Core Web Vitals claim is made.
 
