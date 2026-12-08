@@ -12,8 +12,14 @@
 .tv-caption .screen-title{font:750 39px/1.12 Manrope,sans-serif;letter-spacing:-1px;color:var(--text);margin:11px 0}
 .section-intro{max-width:355px;font-size:16px;line-height:1.85}
 .video-section{padding-top:25px}.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
-.video-card{overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#111b23}
-.video-player{background:#0a1016;border-bottom:1px solid var(--line)}
+.video-card{overflow:hidden;border:1px solid #303e48;border-radius:14px;background:#111b23;display:flex;flex-direction:column}
+.video-player{background:#0a1016;border-bottom:0}
+.video-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px;background:#17232b;border-block:1px solid #2e3c46}
+.video-toolbar[hidden]{display:none}.video-toolbar>span{font-size:13px;color:#b4c5cf;font-variant-numeric:tabular-nums}
+.guide-toggle{display:inline-flex;align-items:center;justify-content:center;min-width:88px;min-height:36px;padding:6px 14px;border:1px solid #526842;border-radius:6px;background:#24331e;color:var(--lime);font:600 13px/1.5 var(--font);cursor:pointer}.guide-toggle:hover{border-color:var(--lime);background:#304526}
+.video-card-copy{flex:1;display:flex;flex-direction:column}.video-card-copy>p{flex:1}
+.video-card-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-top:20px;margin-top:2px}.video-card-footer>span{font-size:13px;color:#91a4b1}.video-card-footer .text-link{font-size:14px;white-space:nowrap}
+@media(max-width:560px){.video-toolbar{padding:10px 18px;gap:10px}.video-toolbar>span{font-size:12px}.guide-toggle{font-size:12px;min-width:80px;min-height:36px}.video-card-footer{gap:12px;padding-top:18px}.video-card-footer>span{font-size:12px}.video-card-footer .text-link{font-size:14px}}
 video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#0a1016;color:var(--text)}
 video::cue{background:#0a1016eb;color:#fff;font:16px/1.4 sans-serif}
 @media(max-width:560px){video::cue{font-size:12px}}

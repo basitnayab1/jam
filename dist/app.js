@@ -39,6 +39,30 @@ document.querySelectorAll('[data-scenic]').forEach(button => {
   sync();
 });
 
+document.querySelectorAll('.video-card').forEach(card => {
+  const video = card.querySelector('video');
+  const toolbar = card.querySelector('.video-toolbar');
+  const button = card.querySelector('[data-guide-toggle]');
+  const status = card.querySelector('[data-guide-status]');
+  if (!video || !toolbar || !button || !status) return;
+  const sync = () => {
+    const playing = !video.paused;
+    button.textContent = playing ? 'Ⅱ Pause' : '▶ Play';
+    button.setAttribute('aria-label', `${playing ? 'Pause' : 'Play'} ${button.dataset.guideLabel}`);
+    button.setAttribute('aria-pressed', String(playing));
+    status.textContent = `${playing ? 'Playing silently' : 'Paused'} · 24 sec`;
+  };
+  button.addEventListener('click', async () => {
+    if (!video.paused) {video.pause();return;}
+    try {await video.play();} catch {sync();}
+  });
+  video.addEventListener('play', sync);
+  video.addEventListener('pause', sync);
+  video.controls = false;
+  toolbar.hidden = false;
+  sync();
+});
+
 const videos = document.querySelectorAll('video[autoplay]');
 const resumeOnReturn = new Set();
 videos.forEach(video => {
