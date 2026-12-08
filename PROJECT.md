@@ -53,3 +53,8 @@ These are distinct static pages with unique titles, descriptions, H1 headings, c
 ## Motion and header
 
 Shared effects are in dist/motion.css and dist/motion.js. The header is sticky and includes reading progress and a back-to-top button. Cards use CSS perspective for mouse tilt and glow on desktop; the hero uses subtle parallax. Sections reveal as they enter the viewport. Touch screens do not use pointer tilt, and reduced-motion preferences disable the entrance/hover motion. Content remains visible when JavaScript is unavailable. No animation library or extra runtime dependency is required.
+
+
+## Stacking scroll sections
+
+On the homepage, comparison, device checks, viewing experience and ordering steps form a stack of panels. On screens at least 768px wide, sections pin while the following section slides over them; earlier panels gently scale and dim. Panel offsets are measured from actual content height so tall sections can scroll before pinning. On smaller screens or when reduced motion is requested, the sections use normal document flow. No wheel interception or scroll snapping is used.

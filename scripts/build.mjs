@@ -53,15 +53,19 @@ function blockAt(html,prefix) {
 const offers = [['4K 1 month',16,'1-month 4K TV package'],['4K 6 months',45,'6-month 4K TV package'],['4K 12 months',60,'12-month 4K TV package'],['8K 12 months',80,'12-month 8K TV package']].map(([name,price,note])=>({'@type':'Offer',name,price,priceCurrency:'GBP',url:origin+'/tv-packages/#plans',description:note,seller:{'@id':org['@id']}}));
 const homeGraph = [org,website,{'@type':'WebPage','@id':origin+'/#webpage',url:origin+'/',name:title,description,inLanguage:'en-GB',isPartOf:{'@id':website['@id']},about:{'@id':origin+'/#service'}},{'@type':'Service','@id':origin+'/#service',name:'QuickTV Pakage TV packages',serviceType:'4K and 8K TV subscription packages',provider:{'@id':org['@id']},areaServed:{'@type':'Country',name:'United Kingdom'},offers}];
 const order = ['hero','quality-strip','plans','videos','compare','devices','experience','setup','faq','closing'];
-const blocks = [];
 const blocksByName = {};
 for(const name of order) {
   let block = await read(`src/blocks/${name}.html`);
   block=block.replace(/^<(section|div)\b/,`<$1 data-block="${name}"`);
   blocksByName[name]=block;
-  blocks.push(`<!-- BLOCK: ${name} -->\n${block}`);
 }
-await write('dist/index.html',chatLinks(head({graph:homeGraph})+sharedAt(header,'')+'<main id="main">\n'+blocks.join('\n')+'</main>'+sharedAt(footer,'')+'</body></html>\n'));
+const stackingBlocks=['compare','devices','experience','setup'];
+const homeSections=order.map(name=>{
+  if(name===stackingBlocks[0])return `<div class="section-stack" data-section-stack aria-label="Compare packages and prepare your setup">\n${stackingBlocks.map((block,index)=>`<div class="stack-sheet" data-stack-sheet style="--stack-order:${index+1}"><div class="stack-sheet-surface">${blocksByName[block]}</div></div>`).join('\n')}\n</div>`;
+  if(stackingBlocks.includes(name))return '';
+  return `<!-- BLOCK: ${name} -->\n${blocksByName[name]}`;
+}).filter(Boolean).join('\n');
+await write('dist/index.html',chatLinks(head({graph:homeGraph})+sharedAt(header,'')+'<main id="main">\n'+homeSections+'</main>'+sharedAt(footer,'')+'</body></html>\n'));
 
 for(const page of pages) {
   const prefix='../';

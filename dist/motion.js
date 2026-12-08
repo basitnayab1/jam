@@ -6,6 +6,7 @@
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 901px)');
   let scrollFrame = 0;
+  let updateStack = () => {};
 
   const updateScroll = () => {
     scrollFrame = 0;
@@ -19,6 +20,7 @@
       hero.style.setProperty('--bg-shift', moving ? `${Math.min(y*.1,45)}px` : '0px');
       scene.style.setProperty('--scroll-lift', moving ? `${-Math.min(y*.035,22)}px` : '0px');
     }
+    updateStack();
   };
   const scheduleScroll = () => {if(!scrollFrame)scrollFrame=requestAnimationFrame(updateScroll);};
   window.addEventListener('scroll',scheduleScroll,{passive:true});
@@ -92,6 +94,55 @@
   }
   reduced.addEventListener('change',()=>{setupReveals();scheduleScroll();});
   finePointer.addEventListener('change',scheduleScroll);
+
+  // Keep feature sections in natural document order, pinning only while the
+  // following section slides over them. Tall sheets scroll completely first.
+  const stack = document.querySelector('[data-section-stack]');
+  if(stack){
+    const stackMedia=window.matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)');
+    const sheets=[...stack.querySelectorAll('[data-stack-sheet]')];
+    let rows=[];
+    const configureStack=()=>{
+      stack.classList.toggle('stack-enabled',stackMedia.matches);
+      const headerHeight=header?.offsetHeight || 100;
+      rows=sheets.map((sheet,index)=>{
+        const surface=sheet.querySelector('.stack-sheet-surface');
+        const top=Math.min(headerHeight+16+index*12,window.innerHeight-surface.offsetHeight-24);
+        sheet.style.setProperty('--stack-top',`${top}px`);
+        surface.style.setProperty('--stack-scale','1');
+        surface.style.setProperty('--stack-shade','0');
+        surface.style.setProperty('--stack-rotation','0deg');
+        return {sheet,surface,top};
+      });
+      scheduleScroll();
+    };
+    updateStack=()=>{
+      if(!stackMedia.matches)return;
+      const bounds=stack.getBoundingClientRect();
+      if(bounds.top>window.innerHeight || bounds.bottom<0)return;
+      const positions=rows.map(row=>row.sheet.getBoundingClientRect().top);
+      const amounts=rows.map((row,index)=>{
+        if(index===rows.length-1 || positions[index]>row.top+1)return 0;
+        return Math.max(0,Math.min(1,(window.innerHeight-positions[index+1])/(window.innerHeight-row.top)));
+      });
+      rows.forEach((row,index)=>{
+        const amount=amounts[index];
+        row.surface.style.setProperty('--stack-scale',String(1-amount*.035));
+        row.surface.style.setProperty('--stack-shade',String(amount*.16));
+        row.surface.style.setProperty('--stack-rotation',`${-amount*.8}deg`);
+      });
+    };
+    configureStack();
+    window.addEventListener('resize',configureStack,{passive:true});
+    window.addEventListener('load',configureStack,{once:true});
+    stackMedia.addEventListener('change',configureStack);
+    document.fonts?.ready.then(configureStack);
+    if('ResizeObserver' in window){
+      const sizeObserver=new ResizeObserver(configureStack);
+      rows.forEach(row=>sizeObserver.observe(row.surface));
+      if(header)sizeObserver.observe(header);
+    }
+  }
 
   document.addEventListener('click',event=>{
     const nav=document.querySelector('#navigation');
