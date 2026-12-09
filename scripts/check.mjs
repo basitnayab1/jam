@@ -21,6 +21,8 @@ for(const page of pages){
   assert(!canonicals.has(canonical),`${page}: unique canonical`);canonicals.add(canonical);
   assert(html.includes('max-image-preview:large'),`${page}: indexable metadata`);
   assert(html.includes('twitter:card')&&html.includes('og:image'),`${page}: social previews`);
+  assert(html.includes('https://www.quicktvpakage.uk/assets/quicktv-share-v2.png'),`${page}: logo share preview`);
+  assert(!html.includes('\u00c2\u00a3'),`${page}: price text has valid encoding`);
   assert(!/QuickView|Firestick Pakages/.test(html),`${page}: no old branding`);
   const data=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1]);
   assert(data['@graph'].some(x=>x['@type']==='Organization'),`${page}: organization schema`);
@@ -76,3 +78,8 @@ console.log('PASS movie posters and dynamic featured artwork');
 for(const asset of ['cinema-ring.js','assets/vendor/three.module.js','assets/vendor/THREE-LICENSE.txt'])assert((await stat(path.join(root,asset))).size>100,`ring dependency exists: ${asset}`);
 assert(!(await readFile(path.join(root,'cinema.js'),'utf8')).includes('__MOVIES__'),'movie data rendered into cinema controller');
 console.log('PASS curved ring module, Three.js and license');
+
+const shareImage=await readFile(path.join(root,'assets/quicktv-share-v2.png'));
+assert.equal(shareImage.readUInt32BE(16),1200,'share image width');
+assert.equal(shareImage.readUInt32BE(20),630,'share image height');
+console.log('PASS logo sharing metadata and 1200 x 630 PNG');

@@ -64,3 +64,8 @@ Actual identification artwork; respective league/UEFA trademarks are retained.
 Adapted the owner's standalone `C:/Users/Hp/Downloads/Technoai/hardware-ring-sample/index.html` twisted-band geometry and pointer-reactive dot field into the QuickTV cinema section. The original TechnoAI sample remains unchanged. The movie ring uses local actual film posters, a navy background, lime edges and lime orbiting dots. The eight titles repeat around sixteen slots to keep the band open while preserving portrait poster proportions.
 
 Three.js is served locally from `assets/vendor/three.module.js`; its MIT license is retained as `assets/vendor/THREE-LICENSE.txt`. No runtime CDN dependency. The ring loads only near the cinema section and stops rendering offscreen or in a hidden tab. Pause/resume and reduced-motion settings are supported; DOM poster controls remain available when WebGL is unavailable.
+
+
+## Logo-first sharing image
+
+`assets/quicktv-share-v2.png` (1200 x 630) is original QuickTV brand artwork. The established play icon and wordmark are centred within a square-safe area for WhatsApp previews. Regenerate with `npm run render:share`. All eight pages use this versioned image URL in Open Graph and Twitter metadata.
