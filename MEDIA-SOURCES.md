@@ -44,4 +44,9 @@ Actual film posters downloaded from TMDB's image CDN; no AI recreations or stock
 | interstellar-wide.jpg | https://image.tmdb.org/t/p/w1280/xJHokMbljvjADYdit5fK5VQsXEG.jpg |
 | inception-wide.jpg | https://image.tmdb.org/t/p/w1280/s3TBrRGB1iav7gFOCNx3H31MoES.jpg |
 
-Reference recording reviewed at 10 frames per second (one frame every 0.1 seconds). The new cinema block includes two opposite-direction seamless poster rows, pause/resume, hover lift and shadow, an automatically rotating featured title, title-specific WhatsApp enquiries, and a horizontally scrollable ranked movie shelf. Reduced-motion settings disable automatic motion.
+Reference recording reviewed at 10 frames per second (one frame every 0.1 seconds). The cinema block now uses a 3D poster deck with angled side cards, animated selection transitions, pause/resume, an automatically rotating featured title, title-specific WhatsApp enquiries, and a compact collection shelf. Reduced-motion settings disable automatic motion.
+
+
+## Football emblem (9 December 2026)
+
+`assets/football-emblem.svg` is original code-drawn artwork: a football, pitch and shield in the QuickTV lime palette. It does not use a club or competition logo.

@@ -53,7 +53,7 @@ for(const page of pages){
   console.log(`PASS ${page}: headings, metadata, schema, assets and order links`);
 }
 const home=await readFile(path.join(root,'index.html'),'utf8');
-assert.equal([...home.matchAll(/data-block="/g)].length,11,'11 homepage blocks');
+assert.equal([...home.matchAll(/data-block="/g)].length,12,'12 homepage blocks');
 const expected=[['4k','16'],['4k','45'],['4k','60'],['8k','80']];
 const cards=[...home.matchAll(/<article\b[^>]*data-quality="(4k|8k)"[\s\S]*?<\/article>/g)];
 assert.equal(cards.length,4,'all four pricing plans');

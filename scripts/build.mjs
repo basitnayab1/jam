@@ -56,7 +56,7 @@ function blockAt(html,prefix) {
 }
 const offers = [['4K 1 month',16,'1-month 4K TV package'],['4K 6 months',45,'6-month 4K TV package'],['4K 12 months',60,'12-month 4K TV package'],['8K 12 months',80,'12-month 8K TV package']].map(([name,price,note])=>({'@type':'Offer',name,price,priceCurrency:'GBP',url:origin+'/tv-packages/#plans',description:note,seller:{'@id':org['@id']}}));
 const homeGraph = [org,website,{'@type':'WebPage','@id':origin+'/#webpage',url:origin+'/',name:title,description,inLanguage:'en-GB',isPartOf:{'@id':website['@id']},about:{'@id':origin+'/#service'}},{'@type':'Service','@id':origin+'/#service',name:'QuickTV Pakage TV packages',serviceType:'4K and 8K TV subscription packages',provider:{'@id':org['@id']},areaServed:{'@type':'Country',name:'United Kingdom'},offers}];
-const order = ['hero','quality-strip','cinema','plans','videos','compare','devices','experience','setup','faq','closing'];
+const order = ['hero','quality-strip','cinema','sports','plans','videos','compare','devices','experience','setup','faq','closing'];
 const blocksByName = {};
 for(const name of order) {
   let block = await read(`src/blocks/${name}.html`);
