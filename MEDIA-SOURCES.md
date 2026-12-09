@@ -50,3 +50,10 @@ Reference recording reviewed at 10 frames per second (one frame every 0.1 second
 ## Football emblem (9 December 2026)
 
 `assets/football-emblem.svg` is original code-drawn artwork: a football, pitch and shield in the QuickTV lime palette. It does not use a club or competition logo.
+
+
+## League logos (9 December 2026)
+
+Actual identification artwork; respective league/UEFA trademarks are retained.
+- Premier League: https://en.wikipedia.org/wiki/File:Premier_League_Logo.svg — original SVG https://upload.wikimedia.org/wikipedia/en/f/f2/Premier_League_Logo.svg
+- UEFA Champions League starball: https://commons.wikimedia.org/wiki/File:UEFA_Champions_League_logo_no_text.svg — original SVG https://upload.wikimedia.org/wikipedia/commons/d/d1/UEFA_Champions_League_logo_no_text.svg
