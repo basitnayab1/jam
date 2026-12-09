@@ -57,3 +57,10 @@ Reference recording reviewed at 10 frames per second (one frame every 0.1 second
 Actual identification artwork; respective league/UEFA trademarks are retained.
 - Premier League: https://en.wikipedia.org/wiki/File:Premier_League_Logo.svg — original SVG https://upload.wikimedia.org/wikipedia/en/f/f2/Premier_League_Logo.svg
 - UEFA Champions League starball: https://commons.wikimedia.org/wiki/File:UEFA_Champions_League_logo_no_text.svg — original SVG https://upload.wikimedia.org/wikipedia/commons/d/d1/UEFA_Champions_League_logo_no_text.svg
+
+
+## 360-degree movie ring and particles (9 December 2026)
+
+Adapted the owner's standalone `C:/Users/Hp/Downloads/Technoai/hardware-ring-sample/index.html` twisted-band geometry and pointer-reactive dot field into the QuickTV cinema section. The original TechnoAI sample remains unchanged. The movie ring uses local actual film posters, a navy background, lime edges and lime orbiting dots. The eight titles repeat around sixteen slots to keep the band open while preserving portrait poster proportions.
+
+Three.js is served locally from `assets/vendor/three.module.js`; its MIT license is retained as `assets/vendor/THREE-LICENSE.txt`. No runtime CDN dependency. The ring loads only near the cinema section and stops rendering offscreen or in a hidden tab. Pause/resume and reduced-motion settings are supported; DOM poster controls remain available when WebGL is unavailable.

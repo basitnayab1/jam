@@ -72,3 +72,7 @@ for(const movie of movies){
  }
 }
 console.log('PASS movie posters and dynamic featured artwork');
+
+for(const asset of ['cinema-ring.js','assets/vendor/three.module.js','assets/vendor/THREE-LICENSE.txt'])assert((await stat(path.join(root,asset))).size>100,`ring dependency exists: ${asset}`);
+assert(!(await readFile(path.join(root,'cinema.js'),'utf8')).includes('__MOVIES__'),'movie data rendered into cinema controller');
+console.log('PASS curved ring module, Three.js and license');
