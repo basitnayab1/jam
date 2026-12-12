@@ -57,7 +57,7 @@ Google Search Console ownership for `https://www.quicktvpakage.uk/` was verified
 
 ### Individual URL Inspection — 12 December 2026
 
-All eleven canonical URLs were inspected in the verified property. Existing indexed URLs were not repeatedly submitted. For the other five URLs, Google completed its live eligibility check and displayed **Indexing requested**; these requests are not a guarantee of indexing.
+The original eleven canonical URLs were inspected first, followed by the new About and Contact pages after deployment. Existing indexed URLs were not repeatedly submitted. For the seven URLs that were not indexed, Google completed its live eligibility check and displayed **Indexing requested**; these requests are not a guarantee of indexing.
 
 | URL path | Google status at inspection | Action completed |
 | --- | --- | --- |
@@ -104,7 +104,7 @@ Production browser checks confirmed that the new movie images load, changing the
 
 Analytics/WhatsApp conversion tracking has not been installed. The signed-in Google account opened the new Analytics account-creation flow, with no existing property available. Non-binding setup was prepared with the QuickTV Pakage name, United Kingdom reporting country/time zone, GBP currency and Arts & Entertainment category. The required business-size question remains unanswered; no account was created, no terms were accepted and no measurement ID was issued. Search performance, leads and conversion rates are not measured by Analytics in this work.
 
-The next account review should check whether the five requested URLs have been crawled/indexed and whether aggregate reports have populated. Avoid resubmitting already accepted requests repeatedly. Revisit real-user LCP, INP and CLS when field data becomes available. The independent HTTP audit does not authenticate to Search Console and should not be mistaken for these account-side findings.
+The next account review should check whether the seven requested URLs have been crawled/indexed and whether aggregate reports have populated. Avoid resubmitting already accepted requests repeatedly. Revisit real-user LCP, INP and CLS when field data becomes available. The independent HTTP audit does not authenticate to Search Console and should not be mistaken for these account-side findings.
 
 Business-specific privacy, cancellation/refund and fulfilment terms still require the owner's confirmed information; no policy was invented as part of SEO.
 
