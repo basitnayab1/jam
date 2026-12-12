@@ -15,7 +15,7 @@
   section.querySelector('[data-movie-title]').textContent=movie.title;
   section.querySelector('[data-movie-meta]').textContent=`${movie.year} · ${movie.genre}`;
   section.querySelector('[data-movie-description]').textContent=movie.description;
-  backdrop.src=`assets/movies/${movie.wide}.jpg`;
+  backdrop.src=`assets/movies/${movie.wide}.webp`;
   backdrop.alt=`${movie.title} film artwork`;
   const count=`${String(current+1).padStart(2,'0')} / ${String(movies.length).padStart(2,'0')}`;
   section.querySelector('[data-cinema-count]').textContent=count;

@@ -77,8 +77,8 @@ console.log('PASS pricing, blocks, sitemap and robots.txt');
 const movies=JSON.parse(await readFile(path.resolve(root,'../src/movies.json'),'utf8'));
 for(const movie of movies){
  for(const asset of new Set([movie.id,movie.wide])){
-  const image=await readFile(path.join(root,`assets/movies/${asset}.jpg`));
-  assert(image.length>10000&&image[0]===255&&image[1]===216,`${movie.title}: valid poster and featured artwork`);
+  const image=await readFile(path.join(root,`assets/movies/${asset}.webp`));
+  assert(image.length>1000&&image.toString('ascii',0,4)==='RIFF'&&image.toString('ascii',8,12)==='WEBP',`${movie.title}: valid WebP poster and featured artwork`);
  }
 }
 console.log('PASS movie posters and dynamic featured artwork');

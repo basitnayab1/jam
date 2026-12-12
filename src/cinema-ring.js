@@ -29,7 +29,7 @@ export function createMovieRing({host,movies,reduced,isPaused,onSelect}) {
   const back=new THREE.MeshBasicMaterial({transparent:true,alphaTest:.5,side:THREE.BackSide});
   const meshes=[new THREE.Mesh(g,front),new THREE.Mesh(backG,back)];meshes.forEach(mesh=>{mesh.userData.index=i;mesh.frustumCulled=false;ring.add(mesh);});
   const set=image=>{const old=front.map;front.map=back.map=texture(movie,image);front.needsUpdate=back.needsUpdate=true;old?.dispose();dirty=true;start();};
-  set(null);const image=new Image();image.onload=()=>set(image);image.src=new URL(`./assets/movies/${movie.id}.jpg`,import.meta.url).href;
+  set(null);const image=new Image();image.onload=()=>set(image);image.src=new URL(`./assets/movies/${movie.id}.webp`,import.meta.url).href;
   cards.push({g,backG,coords,base:i*STEP,front,back,meshes});
  });
  function layout(){
