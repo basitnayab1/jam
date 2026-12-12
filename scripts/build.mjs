@@ -25,6 +25,7 @@ const jsonld = graph => `<script type="application/ld+json">${JSON.stringify({'@
 function head({pageTitle=title,pageDescription=description,url=origin+'/',image='https://www.quicktvpakage.uk/assets/quicktv-share-v2.png',prefix='',graph=[],ogType='website'}={}) {
   return `<!doctype html><html lang="en-GB"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="jm0z51GgrVRIVNc9d3rKNw9nDFOSbk3SHnVtFM48gTM">
 <title>${escape(pageTitle)}</title><meta name="description" content="${escape(pageDescription)}">
 <meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1">
 <link rel="canonical" href="${url}"><meta name="theme-color" content="#0a1016">
