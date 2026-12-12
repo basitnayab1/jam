@@ -15,12 +15,15 @@ const supportPages = JSON.parse(await read('src/support-pages.json'));
 const allPages = [...pages, ...supportPages];
 const movies=JSON.parse(await read('src/movies.json'));
 const articles=JSON.parse(await read('src/articles.json'));
+const analytics=JSON.parse(await read('src/analytics.json'));
+if(!/^G-[A-Z0-9]+$/.test(analytics.measurementId))throw new Error('Invalid GA4 measurement ID');
+await write('dist/analytics.js',(await read('src/analytics.js')).replace('__MEASUREMENT_ID__',analytics.measurementId));
 await write('dist/cinema.js',(await read('src/cinema.js')).replace('__MOVIES__',JSON.stringify(movies)));
 await write('dist/cinema-ring.js',await read('src/cinema-ring.js'));
-const motionVersion=createHash('sha256').update(await read('dist/motion.css')).update(await read('dist/motion.js')).update(await read('dist/cinema.css')).update(await read('dist/cinema.js')).update(await read('dist/cinema-ring.js')).update(await read('dist/pages.css')).update(await read('dist/blocks.css')).update(await read('dist/style.css')).digest('hex').slice(0,10);
+const motionVersion=createHash('sha256').update(await read('dist/motion.css')).update(await read('dist/motion.js')).update(await read('dist/cinema.css')).update(await read('dist/cinema.js')).update(await read('dist/cinema-ring.js')).update(await read('dist/pages.css')).update(await read('dist/blocks.css')).update(await read('dist/style.css')).update(await read('dist/analytics.js')).update(await read('dist/analytics.css')).digest('hex').slice(0,10);
 const escape = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const header = await read('src/shared/header.html');
-const footer = await read('src/shared/footer.html');
+const footer = await read('src/shared/footer.html') + await read('src/shared/analytics-consent.html');
 const org = {'@type':'Organization','@id':`${origin}/#organization`,name:'QuickTV Pakage',url:origin+'/',logo:{'@type':'ImageObject',url:origin+'/assets/icon-512.png',width:512,height:512},telephone:'+44 7754 271228',areaServed:{'@type':'Country',name:'United Kingdom'},contactPoint:{'@type':'ContactPoint',telephone:'+44 7754 271228',contactType:'customer service',areaServed:'GB',availableLanguage:'English'}};
 const website = {'@type':'WebSite','@id':`${origin}/#website`,url:origin+'/',name:'QuickTV Pakage',inLanguage:'en-GB',publisher:{'@id':org['@id']}};
 const jsonld = graph => `<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':graph},null,2).replaceAll('<','\\u003c')}</script>`;
@@ -46,7 +49,7 @@ function head({pageTitle=title,pageDescription=description,url=origin+'/',image=
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&amp;family=Manrope:wght@400;500;600;650;700;750;800&amp;display=swap">
 ${url===origin+'/'?'<link rel="preload" as="image" href="'+prefix+'assets/mountains.webp" fetchpriority="high">':''}
 <link rel="stylesheet" href="${prefix}template-base.css"><link rel="stylesheet" href="${prefix}style.css?v=${motionVersion}"><link rel="stylesheet" href="${prefix}blocks.css?v=${motionVersion}"><link rel="stylesheet" href="${prefix}pages.css?v=${motionVersion}"><link rel="stylesheet" href="${prefix}motion.css?v=${motionVersion}">
-<link rel="stylesheet" href="${prefix}cinema.css?v=${motionVersion}"><script src="${prefix}cinema.js?v=${motionVersion}" defer></script><script src="${prefix}app.js" defer></script><script src="${prefix}motion.js?v=${motionVersion}" defer></script>${jsonld(graph)}</head><body><a class="skip-link" href="#main">Skip to content</a>`;
+<link rel="stylesheet" href="${prefix}cinema.css?v=${motionVersion}"><script src="${prefix}cinema.js?v=${motionVersion}" defer></script><script src="${prefix}app.js" defer></script><script src="${prefix}motion.js?v=${motionVersion}" defer></script><link rel="stylesheet" href="${prefix}analytics.css?v=${motionVersion}"><script src="${prefix}analytics.js?v=${motionVersion}" defer></script>${jsonld(graph)}</head><body><a class="skip-link" href="#main">Skip to content</a>`;
 }
 function chatLinks(html) {
   return html.replace(/<a\b([^>]*?)data-chat="([^"]*)"([^>]*)>/g, (_,before,message,after) => {
