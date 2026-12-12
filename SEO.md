@@ -51,7 +51,7 @@ This map is based on the supplied service and reader intent. It is not a paid ke
 
 ## Remaining account-side actions
 
-Google Search Console access is not connected. Ownership verification, sitemap submission, URL Inspection, actual index coverage and performance reports have not been completed. Submit `https://www.quicktvpakage.uk/sitemap.xml` in the owner's verified property and inspect the homepage and article URLs once access is available. A live HTTP 200 and an indexable robots tag do not prove Google indexing.
+Google Search Console ownership for `https://www.quicktvpakage.uk/` was verified using the HTML meta tag on 12 December 2026. The verification tag is retained in the shared build template to preserve ownership after future deployments. The sitemap `https://www.quicktvpakage.uk/sitemap.xml` was submitted through Search Console, which reported **Success**, **11 discovered pages** and **2 discovered videos**. These discovery counts do not prove that the URLs are indexed. URL Inspection and actual index coverage/performance review remain pending; the new property's reports are still processing data.
 
 Analytics/WhatsApp conversion tracking has not been installed because no analytics property or measurement ID was supplied. Search performance, leads and conversion rates are not measured in this work.
 
