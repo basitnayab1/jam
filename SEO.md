@@ -6,7 +6,7 @@ Production host: https://www.quicktvpakage.uk/
 
 The original eight public HTML pages, HTTPS/apex redirects, robots.txt and sitemap.xml were fetched directly before the changes. All eight pages returned HTTP 200, with no noindex directive. The apex redirected to www, but every page's canonical and the sitemap still used the apex. The web search fetcher could not open the site; direct HTTPS requests succeeded. Source checks and desktop/mobile browser inspection were also performed.
 
-The updated site has eleven pages: the original eight, a buying-guide hub and two original editorial articles. `npm run check` validates all eleven. `python scripts/audit-live.py ../seo-live-audit-2026-12-12.json` independently checks the deployed sitemap URLs, self-canonicals, metadata, H1s, structured-data JSON, icon files and a real missing-page response. The public HTTP audit passed with zero page or asset errors and a genuine HTTP 404 for a missing page. Account-side URL Inspection observations are recorded separately below; no rankings are claimed.
+The updated site has thirteen public pages: the original eight, a buying-guide hub, two original editorial articles and dedicated About/Contact pages. `npm run check` validates all thirteen. `python scripts/audit-live.py ../seo-live-audit-2026-12-12.json` independently checks the deployed sitemap URLs, self-canonicals, metadata, H1s, structured-data JSON, icon files and a real missing-page response. The public HTTP audit passed with zero page or asset errors and a genuine HTTP 404 for a missing page. Account-side URL Inspection observations are recorded separately below; no rankings are claimed.
 
 ## Implemented fixes
 
@@ -37,6 +37,8 @@ The approved movie ring, particle animation and video autoplay behaviour were pr
 | `/blog/` | TV buying-guide collection |
 | `/blog/how-to-choose-tv-package-uk/` | Compare UK TV package price, duration and requirements |
 | `/blog/4k-vs-8k-tv-streaming-checklist/` | 4K vs 8K source, display, app, HDMI and connection checks |
+| `/about/` | Confirmed brand information, plan summary and links to buying/setup guidance |
+| `/contact/` | UK phone/WhatsApp enquiries, device checks and existing-order questions |
 
 This map is based on the supplied service and reader intent. It is not a paid keyword-volume, competition-score or backlink report.
 
@@ -70,6 +72,10 @@ All eleven canonical URLs were inspected in the verified property. Existing inde
 | `/blog/` | URL is unknown to Google | Indexing request accepted |
 | `/blog/how-to-choose-tv-package-uk/` | Discovered - currently not indexed | Indexing request accepted |
 | `/blog/4k-vs-8k-tv-streaming-checklist/` | URL is unknown to Google | Indexing request accepted |
+| `/about/` | URL is unknown to Google | Indexing request accepted after page publication |
+| `/contact/` | URL is unknown to Google | Indexing request accepted after page publication |
+
+After the About/Contact pages were added, the updated thirteen-URL sitemap was resubmitted once and Google displayed **Sitemap submitted successfully**. The sitemap row still showed its previous discovery total of eleven pages and two videos at that observation; the new aggregate discovery/indexing totals are pending processing. Across individual inspections, six pages were indexed and seven requests were accepted; the accepted requests should not be described as seven newly indexed pages.
 
 The aggregate Page indexing report is still processing data. Search Console Manual Actions and Security Issues both reported **No issues detected**. The field Core Web Vitals report has insufficient real-user usage data for mobile and desktop; no field pass is claimed. Page indexing and video indexing are separate: the indexed setup-guide page did not yet have an indexed video at inspection.
 
@@ -96,17 +102,28 @@ These are individual synthetic lab runs, not ranking scores or field Core Web Vi
 
 Production browser checks confirmed that the new movie images load, changing the featured movie loads its matching artwork, all four homepage videos retain muted autoplay, and the page has no horizontal overflow. The approved ring geometry, particles, animations and controls were preserved.
 
-Analytics/WhatsApp conversion tracking has not been installed because no analytics property or measurement ID was supplied. Search performance, leads and conversion rates are not measured in this work.
+Analytics/WhatsApp conversion tracking has not been installed. The signed-in Google account opened the new Analytics account-creation flow, with no existing property available. Non-binding setup was prepared with the QuickTV Pakage name, United Kingdom reporting country/time zone, GBP currency and Arts & Entertainment category. The required business-size question remains unanswered; no account was created, no terms were accepted and no measurement ID was issued. Search performance, leads and conversion rates are not measured by Analytics in this work.
 
 The next account review should check whether the five requested URLs have been crawled/indexed and whether aggregate reports have populated. Avoid resubmitting already accepted requests repeatedly. Revisit real-user LCP, INP and CLS when field data becomes available. The independent HTTP audit does not authenticate to Search Console and should not be mistaken for these account-side findings.
 
 Business-specific privacy, cancellation/refund and fulfilment terms still require the owner's confirmed information; no policy was invented as part of SEO.
+
+## Additional launch improvements
+
+- Added original About and Contact pages with unique metadata, self-canonicals, appropriate AboutPage/ContactPage schema and links from every page's shared footer. Copy uses only the supplied brand, prices, UK audience and phone number; it makes no claim about registration, a physical office or support hours. The primary navigation remains the same five links.
+- Both video watch pages now have BreadcrumbList schema matching their navigation hierarchy.
+- Added a branded `404.html`, excluded from the sitemap and marked `noindex,follow`. Both the local server and production returned HTTP 404 with the custom page for a missing URL.
+- Checked the new pages at 390px mobile width; no horizontal overflow was observed. About was also reviewed at desktop width.
+- Added IndexNow ownership-file publishing and a repeatable submission script. On 12 December 2026, `https://api.indexnow.org/indexnow` received all thirteen current canonical URLs and returned **HTTP 202 Accepted**, with ownership validation pending. This is receipt, not proof of crawling or indexing, and it does not create a Bing Webmaster Tools account.
+- To notify participating search engines after a future deployment, run `node scripts/submit-indexnow.mjs` to preview, then `node scripts/submit-indexnow.mjs --submit` to send. The script first verifies the live ownership file and reads the live sitemap; it refuses cross-host URLs. It is not automatically run during builds or repeatedly scheduled.
+- Submission response evidence is saved in `../indexnow-submission-2026-12-12.json`; the thirteen-page HTTP audit is in `../seo-live-audit-2026-12-12.json`.
 
 ## References
 
 - Google canonical URL guidance: https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls
 - Google favicon guidance: https://developers.google.com/search/docs/appearance/favicon-in-search
 - Google Article structured data: https://developers.google.com/search/docs/appearance/structured-data/article
+- IndexNow protocol and response semantics: https://www.indexnow.org/documentation
 - Samsung UHD video reference: https://developer.samsung.com/smarttv/develop/guides/multimedia/4k-8k-uhd-video.html
 - Amazon Fire TV 4K guidance: https://digprjsurvey.amazon.co.uk/csad/help/node/G201859000
 - Ofcom Wi-Fi guidance: https://www.ofcom.org.uk/phones-and-broadband/coverage-and-speeds/advice-for-consumers/improving-your-wifi-experience
