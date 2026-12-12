@@ -4,8 +4,9 @@ import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../dist');
 const navPages=JSON.parse(await readFile(path.resolve(root,'../src/pages.json'),'utf8'));
+const supportPages=JSON.parse(await readFile(path.resolve(root,'../src/support-pages.json'),'utf8'));
 const articles=JSON.parse(await readFile(path.resolve(root,'../src/articles.json'),'utf8'));
-const pages=['blog/index.html',...articles.map(article=>`blog/${article.slug}/index.html`),'index.html',...navPages.map(page=>`${page.slug}/index.html`),'guides/choose-your-package/index.html','guides/before-you-order/index.html'];
+const pages=['blog/index.html',...articles.map(article=>`blog/${article.slug}/index.html`),'index.html',...[...navPages,...supportPages].map(page=>`${page.slug}/index.html`),'guides/choose-your-package/index.html','guides/before-you-order/index.html'];
 const canonicals=new Set();
 const titles=new Set();
 for(const page of pages){
@@ -31,6 +32,7 @@ for(const page of pages){
     const video=data['@graph'].find(x=>x['@type']==='VideoObject');
     assert(video?.contentUrl&&video.thumbnailUrl&&video.uploadDate&&video.duration,`${page}: video metadata`);
     assert(video.transcript.length>200,`${page}: video transcript`);
+    assert(data['@graph'].some(x=>x['@type']==='BreadcrumbList'),`${page}: video guide breadcrumbs`);
   }
   assert(html.includes('assets/favicon-64.png')&&html.includes('apple-touch-icon')&&html.includes('favicon.ico'),`${page}: browser and Apple favicons`);
   if(page.startsWith('blog/')&&page!=='blog/index.html'){
@@ -43,7 +45,7 @@ for(const page of pages){
   assert(nav,`${page}: shared main navigation`);
   for(const item of navPages)assert(nav.includes(`${item.slug}/`),`${page}: link to ${item.slug}`);
   const active=page.startsWith('guides/')?'video-guides':page.split('/')[0];
-  if(active!=='index.html'&&active!=='blog')assert(new RegExp(`href="[^"]*${active}/" aria-current="page"`).test(nav),`${page}: correct active navigation`);
+  if(navPages.some(item=>item.slug===active))assert(new RegExp(`href="[^"]*${active}/" aria-current="page"`).test(nav),`${page}: correct active navigation`);
   for(const match of html.matchAll(/(?:src|href|poster)="([^"?#]+)(?:[?#][^"]*)?"/g)){
     const value=match[1];if(/^(https?:|tel:|mailto:|data:)/.test(value))continue;
     let target=path.resolve(path.dirname(file),value);

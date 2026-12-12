@@ -10,14 +10,14 @@ http.createServer((req, res) => {
   let file = path.resolve(root, '.' + requested);
   if (file!==root && !file.startsWith(root + path.sep)) {res.writeHead(403);return res.end('Forbidden');}
   fs.stat(file, (err, stat) => {
-    if(err){res.writeHead(404);return res.end('Not found');}
+    if(err)return notFound();
     if(stat.isDirectory()){
       if(!requested.endsWith('/')){res.writeHead(301,{'Location':requested+'/'});return res.end();}
       file=path.join(file,'index.html');
       return fs.stat(file,(err,info)=>err?notFound():send(info));
     }
     send(stat);
-    function notFound(){res.writeHead(404);res.end('Not found');}
+    function notFound(){fs.readFile(path.join(root,'404.html'),(error,body)=>{res.writeHead(404,{'Content-Type':'text/html; charset=utf-8','X-Robots-Tag':'noindex'});res.end(error?'Not found':body);});}
     function send(info){
       const headers={'Content-Type':types[path.extname(file)] || 'application/octet-stream','Accept-Ranges':'bytes','X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin'};
       if(req.headers.range){

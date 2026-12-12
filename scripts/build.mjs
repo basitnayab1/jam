@@ -11,6 +11,8 @@ const title = '4K & 8K TV Packages UK | QuickTV Pakage';
 const description = 'Compare UK TV packages: 4K from £16 for 1 month, £45 for 6 months or £60 yearly. Explore the £80 yearly 8K plan and order with QuickTV Pakage on WhatsApp.';
 const videos = JSON.parse(await read('src/videos.json'));
 const pages = JSON.parse(await read('src/pages.json'));
+const supportPages = JSON.parse(await read('src/support-pages.json'));
+const allPages = [...pages, ...supportPages];
 const movies=JSON.parse(await read('src/movies.json'));
 const articles=JSON.parse(await read('src/articles.json'));
 await write('dist/cinema.js',(await read('src/cinema.js')).replace('__MOVIES__',JSON.stringify(movies)));
@@ -22,12 +24,12 @@ const footer = await read('src/shared/footer.html');
 const org = {'@type':'Organization','@id':`${origin}/#organization`,name:'QuickTV Pakage',url:origin+'/',logo:{'@type':'ImageObject',url:origin+'/assets/icon-512.png',width:512,height:512},telephone:'+44 7754 271228',areaServed:{'@type':'Country',name:'United Kingdom'},contactPoint:{'@type':'ContactPoint',telephone:'+44 7754 271228',contactType:'customer service',areaServed:'GB',availableLanguage:'English'}};
 const website = {'@type':'WebSite','@id':`${origin}/#website`,url:origin+'/',name:'QuickTV Pakage',inLanguage:'en-GB',publisher:{'@id':org['@id']}};
 const jsonld = graph => `<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':graph},null,2).replaceAll('<','\\u003c')}</script>`;
-function head({pageTitle=title,pageDescription=description,url=origin+'/',image='https://www.quicktvpakage.uk/assets/quicktv-share-v2.png',prefix='',graph=[],ogType='website'}={}) {
+function head({pageTitle=title,pageDescription=description,url=origin+'/',image='https://www.quicktvpakage.uk/assets/quicktv-share-v2.png',prefix='',graph=[],ogType='website',robots='index,follow,max-image-preview:large,max-video-preview:-1'}={}) {
   return `<!doctype html><html lang="en-GB"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="jm0z51GgrVRIVNc9d3rKNw9nDFOSbk3SHnVtFM48gTM">
 <title>${escape(pageTitle)}</title><meta name="description" content="${escape(pageDescription)}">
-<meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1">
+<meta name="robots" content="${robots}">
 <link rel="canonical" href="${url}"><meta name="theme-color" content="#0a1016">
 <meta property="og:type" content="${ogType}"><meta property="og:locale" content="en_GB">
 <meta property="og:url" content="${url}"><meta property="og:site_name" content="QuickTV Pakage">
@@ -80,11 +82,11 @@ const homeSections=order.map(name=>{
 }).filter(Boolean).join('\n');
 await write('dist/index.html',chatLinks(head({graph:homeGraph})+sharedAt(header,'')+'<main id="main">\n'+homeSections+'</main>'+sharedAt(footer,'')+'</body></html>\n'));
 
-for(const page of pages) {
+for(const page of allPages) {
   const prefix='../';
   const url=`${origin}/${page.slug}/`;
   const breadcrumb={'@type':'BreadcrumbList','@id':url+'#breadcrumb',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:origin+'/'},{'@type':'ListItem',position:2,name:page.label,item:url}]};
-  const webPage={'@type':page.slug==='video-guides'?'CollectionPage':'WebPage','@id':url+'#webpage',url,name:page.title,description:page.description,inLanguage:'en-GB',isPartOf:{'@id':website['@id']},breadcrumb:{'@id':breadcrumb['@id']},publisher:{'@id':org['@id']}};
+  const webPage={'@type':page.schemaType||(page.slug==='video-guides'?'CollectionPage':'WebPage'),'@id':url+'#webpage',url,name:page.title,description:page.description,inLanguage:'en-GB',isPartOf:{'@id':website['@id']},breadcrumb:{'@id':breadcrumb['@id']},publisher:{'@id':org['@id']},about:{'@id':org['@id']}};
   const graph=[org,website,webPage,breadcrumb];
   if(page.slug==='tv-packages')graph.push(homeGraph.find(x=>x['@type']==='Service'));
   if(page.slug==='video-guides')graph.push({'@type':'ItemList',name:'QuickTV Pakage video guides',itemListElement:videos.map((video,i)=>({'@type':'ListItem',position:i+1,name:video.name,url:`${origin}/guides/${video.slug}/`}))});
@@ -102,7 +104,8 @@ for(const video of videos) {
   const url=`${origin}/guides/${video.slug}/`;
   const base=`${origin}/assets/videos/${video.slug}`;
   const videoSchema={'@type':'VideoObject','@id':url+'#video',name:video.name,description:video.description,thumbnailUrl:[base+'.webp'],uploadDate:video.uploadDate,duration:video.duration,contentUrl:base+'.mp4',inLanguage:'en-GB',publisher:{'@id':org['@id']},transcript:video.transcript.map(x=>x.title+'. '+x.text).join(' '),mainEntityOfPage:url};
-  const graph=[org,website,{'@type':'WebPage','@id':url+'#webpage',url,name:video.name,description:video.description,inLanguage:'en-GB',isPartOf:{'@id':website['@id']},mainEntity:{'@id':videoSchema['@id']}},videoSchema];
+  const breadcrumb={'@type':'BreadcrumbList','@id':url+'#breadcrumb',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:origin+'/'},{'@type':'ListItem',position:2,name:'Video guides',item:origin+'/video-guides/'},{'@type':'ListItem',position:3,name:video.name,item:url}]};
+  const graph=[org,website,{'@type':'WebPage','@id':url+'#webpage',url,name:video.name,description:video.description,inLanguage:'en-GB',isPartOf:{'@id':website['@id']},mainEntity:{'@id':videoSchema['@id']},breadcrumb:{'@id':breadcrumb['@id']}},videoSchema,breadcrumb];
   const other=videos.find(x=>x.slug!==video.slug);
   const main=`<main id="main" class="wrap guide-page">
 <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../">Home</a><span aria-hidden="true">/</span><a href="../../video-guides/">Video guides</a></nav>
@@ -132,8 +135,11 @@ for(const article of articles){
  await mkdir(path.join(root,'dist/blog',article.slug),{recursive:true});
  await write(`dist/blog/${article.slug}/index.html`,chatLinks(head({pageTitle:article.metaTitle,pageDescription:article.description,url,prefix,graph,ogType:'article'})+sharedAt(header,prefix)+main+sharedAt(footer,prefix)+'</body></html>\n'));
 }
+await write('dist/404.html',chatLinks(head({pageTitle:'Page Not Found | QuickTV Pakage',pageDescription:'Find QuickTV Pakage TV packages, setup guides and contact information.',url:origin+'/404.html',prefix:'/',graph:[org,website],robots:'noindex,follow'})+sharedAt(header,'/')+await read('src/pages/not-found.html')+sharedAt(footer,'/')+'</body></html>\n'));
+const indexnow = JSON.parse(await read('src/indexnow.json'));
+await write(`dist/${indexnow.key}.txt`,indexnow.key);
 await write('dist/robots.txt',`User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`);
 const videoEntries=videos.map(video=>`  <url><loc>${origin}/guides/${video.slug}/</loc><video:video><video:thumbnail_loc>${origin}/assets/videos/${video.slug}.webp</video:thumbnail_loc><video:title>${escape(video.name)}</video:title><video:description>${escape(video.description)}</video:description><video:content_loc>${origin}/assets/videos/${video.slug}.mp4</video:content_loc><video:duration>24</video:duration><video:publication_date>${video.uploadDate}</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video></url>`);
-const pageEntries=[...pages.map(page=>`  <url><loc>${origin}/${page.slug}/</loc></url>`),`  <url><loc>${origin}/blog/</loc><lastmod>2026-12-12</lastmod></url>`,...articles.map(article=>`  <url><loc>${origin}/blog/${article.slug}/</loc><lastmod>${article.date}</lastmod></url>`)];
+const pageEntries=[...allPages.map(page=>`  <url><loc>${origin}/${page.slug}/</loc></url>`),`  <url><loc>${origin}/blog/</loc><lastmod>2026-12-12</lastmod></url>`,...articles.map(article=>`  <url><loc>${origin}/blog/${article.slug}/</loc><lastmod>${article.date}</lastmod></url>`)];
 await write('dist/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n  <url><loc>${origin}/</loc></url>\n${pageEntries.join('\n')}\n${videoEntries.join('\n')}\n</urlset>\n`);
 console.log(`Built ${order.length} homepage blocks, ${pages.length} navigation pages, ${videos.length} video guide pages, ${articles.length} articles and blog hub, robots.txt and sitemap.xml.`);

@@ -1,0 +1,16 @@
+[
+  {
+    "slug": "about",
+    "label": "About QuickTV Pakage",
+    "schemaType": "AboutPage",
+    "title": "About QuickTV Pakage | UK 4K & 8K TV Packages",
+    "description": "Get to know QuickTV Pakage: compare UK 4K and 8K TV package prices, read setup guides and ask about your device before ordering on WhatsApp."
+  },
+  {
+    "slug": "contact",
+    "label": "Contact",
+    "schemaType": "ContactPage",
+    "title": "Contact QuickTV Pakage | UK TV Package Enquiries",
+    "description": "Contact QuickTV Pakage on +44 7754 271228 by phone or WhatsApp. Ask about UK TV package prices, your device, included content and setup before ordering."
+  }
+]
