@@ -1,56 +1,69 @@
-# SEO implementation and next steps
+# SEO implementation — 12 December 2026
 
-Domain: https://quicktvpakage.uk/
-Review date: 8 December 2026. Scope: source review and local browser checks of the homepage and two video-guide pages. This is not a live crawl or a ranking report. The public domain, robots.txt and sitemap.xml could not be reached through the web check; deployment and DNS remain unverified.
+Production host: https://www.quicktvpakage.uk/
 
-## Implemented
+## Scope and evidence
 
-- Ten separate homepage blocks in `src/blocks/`, assembled into static HTML. Important text, prices and WhatsApp links work without client-side rendering.
-- UK TV-package title, useful descriptions and one H1 on each page. Natural supporting headings and internal links; no keyword stuffing or copied competitor content.
-- Unique canonical URLs using the purchased production domain.
-- Organization, WebSite, WebPage and Service/Offer JSON-LD using the supplied brand, country, phone and four prices. No invented ratings, address or channel counts.
-- Open Graph and Twitter preview metadata with a locally generated share image.
-- `robots.txt` allowing public content and declaring the XML sitemap. Sitemap includes the homepage and two primary video watch pages, with video extensions.
-- Each original guide has a dedicated watch page, native video, poster, captions, full visible transcript and VideoObject JSON-LD.
-- Two free, licensed Mixkit scenery clips are compressed to 10 seconds each, silent and autoplaying on repeat, as requested by the owner. Guide videos also autoplay muted and loop. Pause controls remain available; paused videos stay paused until resumed by the visitor. No autoplaying audio or third-party video trackers.
-- Video dimensions/aspect ratios reserve layout space. Local server supports correct video/VTT MIME types, HEAD requests and byte ranges for seeking.
-- Local checks cover headings, canonicals, schema JSON, prices, internal assets, order links, robots/sitemap, HTTP routes and video playback. No field Core Web Vitals claim is made.
+The original eight public HTML pages, HTTPS/apex redirects, robots.txt and sitemap.xml were fetched directly before the changes. All eight pages returned HTTP 200, with no noindex directive. The apex redirected to www, but every page's canonical and the sitemap still used the apex. The web search fetcher could not open the site; direct HTTPS requests succeeded. Source checks and desktop/mobile browser inspection were also performed.
 
-## Block order
+The updated site has eleven pages: the original eight, a buying-guide hub and two original editorial articles. `npm run check` validates all eleven. `python scripts/audit-live.py ../seo-live-audit-2026-12-12.json` independently checks the deployed sitemap URLs, self-canonicals, metadata, H1s, structured-data JSON, icon files and a real missing-page response. The JSON report records the result of the live check; this document does not claim rankings or Google indexing.
 
-1. Hero: brand, UK offer and first action.
-2. Quality strip: package options and starting price.
-3. Plans: all four durations and prices.
-4. Video guides: comparison and ordering checklist.
-5. Comparison: 4K/8K plan differences and setup requirements.
-6. Devices: device-specific questions before ordering.
-7. Experience: free stock scenery and benefits.
-8. Setup: three ordering steps.
-9. FAQ: factual pre-purchase answers.
-10. Closing action and shared contact footer.
+## Implemented fixes
 
-## Before launch — critical
+| Priority | Finding | Implemented change |
+| --- | --- | --- |
+| High | Canonical/sitemap host conflicted with the actual www redirect target | All self-canonicals, sitemap entries, robots sitemap URL, organization/video URLs and footer domain link now use HTTPS www consistently |
+| Medium | Key headings described the design more clearly than the page topic | Homepage and primary navigation-page H1s now name TV packages, prices, device setup or ordering naturally |
+| Medium | No editorial articles or article hub | Added two source-linked buying guides, a blog hub, table of contents, comparison tables and related reading links |
+| Medium | Articles needed crawlable entry points | Linked the hub in the shared footer, articles from packages/devices pages, and the guides from the homepage FAQ; articles link to each other and to relevant service/video pages |
+| Medium | Only an SVG favicon was declared | Added multi-resolution root ICO, 32/64px PNGs, 180px Apple icon, 192/512px icons, web manifest and consistent head links |
+| Medium | Large hero background and CSS font import | Converted the same background from 453,707-byte JPEG to 273,964-byte WebP (about 40% smaller), added homepage image preload, moved font loading to a head stylesheet link |
+| Low | Share image and business logo consistency | Retained the centred logo share PNG, and used a 512px local brand icon for Organization schema |
 
-- Connect hosting and DNS. Deploy the contents of `dist/`, including nested guide directories and media. Enable HTTPS and select one canonical host. Redirect HTTP and `www` to `https://quicktvpakage.uk/` through the hosting provider.
-- Check the public homepage, guides, videos, `robots.txt` and `sitemap.xml` return the expected status and content type. There must be no hosting-level login or accidental `noindex`.
-- Confirm the actual content catalogue, device requirements, connection limits and fulfilment/refund terms with the owner. Publish accurate terms and privacy details once the business facts are supplied; do not invent policies.
+The approved movie ring, particle animation and video autoplay behaviour were preserved. No invented reviews, search-volume figures, channels, local addresses, rankings or device support were added.
 
-## First 1–2 weeks after launch
+## Page/topic map
 
-- Verify domain ownership in Google Search Console, submit `/sitemap.xml`, and inspect the homepage and the two video pages. Search Console access is not yet connected and no sitemap submission has been performed.
-- Run Google's Rich Results Test on live pages. Local JSON parsing and source assertions do not replace Google's validator. Structured data does not guarantee a search feature or ranking.
-- Check mobile PageSpeed and real-user performance when traffic is sufficient. Monitor indexed URLs, crawl errors, Core Web Vitals, relevant impressions/clicks and actual WhatsApp enquiries.
-- Add an evidence-based package/device guide only when the owner can verify its content. Avoid publishing repetitive city pages or unsupported availability claims.
+| Page | Primary intent |
+| --- | --- |
+| `/` | UK 4K and 8K TV packages and brand overview |
+| `/tv-packages/` | UK TV package prices and subscription durations |
+| `/your-device/` | TV and streaming-device compatibility checks |
+| `/how-it-works/` | How to order and confirm setup |
+| `/faqs/` | Package, device and ordering questions |
+| `/video-guides/` | Package and setup video guides |
+| `/guides/choose-your-package/` | Original package comparison video/transcript |
+| `/guides/before-you-order/` | Original pre-order checklist video/transcript |
+| `/blog/` | TV buying-guide collection |
+| `/blog/how-to-choose-tv-package-uk/` | Compare UK TV package price, duration and requirements |
+| `/blog/4k-vs-8k-tv-streaming-checklist/` | 4K vs 8K source, display, app, HDMI and connection checks |
 
-## Reference guidance
+This map is based on the supplied service and reader intent. It is not a paid keyword-volume, competition-score or backlink report.
 
-- Google SEO fundamentals: https://developers.google.com/search/docs/fundamentals/seo-starter-guide
-- Sitemaps: https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
-- Organization: https://developers.google.com/search/docs/appearance/structured-data/organization
-- Video best practices: https://developers.google.com/search/docs/appearance/video
-- VideoObject: https://developers.google.com/search/docs/appearance/structured-data/video
+## Structured data and editorial content
 
+- Organization, WebSite, WebPage, Service/Offer and breadcrumb entities use the selected production host and supplied business facts.
+- Both watch pages retain their VideoObject, captions, original transcript and video sitemap entries.
+- Each article has BlogPosting metadata with a visible organization byline, real publication/update date, headline, image, language and word count.
+- The hub has CollectionPage, breadcrumb and ItemList metadata.
+- No commercial FAQ rich-result promise, HowTo markup or fabricated review/rating data is used.
+- The two articles are original decision guides. External technical statements are linked to Amazon, Samsung and Ofcom sources. Pricing matches the four supplied plans. No claim is made that a displayed movie or football competition is included without confirmation.
 
-## Dedicated navigation pages
+## Remaining account-side actions
 
-Added five standalone pages: /tv-packages/, /video-guides/, /your-device/, /how-it-works/ and /faqs/. Each has unique metadata, one H1, a production canonical, breadcrumb schema and links to the shared navigation. The packages page includes the verified price offers; the video hub links to both transcript/watch pages. Header and footer links navigate between pages rather than homepage fragments. Sitemap now lists eight URLs. Local checks include all eight pages, links, fragment targets, unique IDs, assets and schema; mobile browser checks cover all five navigation pages, the package filter and FAQ expansion.
+Google Search Console access is not connected. Ownership verification, sitemap submission, URL Inspection, actual index coverage and performance reports have not been completed. Submit `https://www.quicktvpakage.uk/sitemap.xml` in the owner's verified property and inspect the homepage and article URLs once access is available. A live HTTP 200 and an indexable robots tag do not prove Google indexing.
+
+Analytics/WhatsApp conversion tracking has not been installed because no analytics property or measurement ID was supplied. Search performance, leads and conversion rates are not measured in this work.
+
+No field Core Web Vitals score is claimed. The image/font changes reduce avoidable loading work; actual LCP, INP and CLS should be checked with a lab run and real-user data when available. Google's Rich Results Test has not been run; local schema checks are not a substitute for it.
+
+Business-specific privacy, cancellation/refund and fulfilment terms still require the owner's confirmed information; no policy was invented as part of SEO.
+
+## References
+
+- Google canonical URL guidance: https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls
+- Google favicon guidance: https://developers.google.com/search/docs/appearance/favicon-in-search
+- Google Article structured data: https://developers.google.com/search/docs/appearance/structured-data/article
+- Samsung UHD video reference: https://developer.samsung.com/smarttv/develop/guides/multimedia/4k-8k-uhd-video.html
+- Amazon Fire TV 4K guidance: https://digprjsurvey.amazon.co.uk/csad/help/node/G201859000
+- Ofcom Wi-Fi guidance: https://www.ofcom.org.uk/phones-and-broadband/coverage-and-speeds/advice-for-consumers/improving-your-wifi-experience

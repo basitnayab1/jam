@@ -58,3 +58,8 @@ Shared effects are in dist/motion.css and dist/motion.js. The header is sticky a
 ## Stacking scroll sections
 
 On the homepage, comparison, device checks, viewing experience and ordering steps form a stack of panels. On screens at least 768px wide, sections pin while the following section slides over them; earlier panels gently scale and dim. Panel offsets are measured from actual content height so tall sections can scroll before pinning. On smaller screens or when reduced motion is requested, the sections use normal document flow. No wheel interception or scroll snapping is used.
+
+
+## SEO and favicon maintenance
+
+The site now builds 11 static HTML pages, including `/blog/` and two buying guides from `src/articles.json` and `src/articles/`. Production canonical URLs use `https://www.quicktvpakage.uk/`. Run `npm run render:icons` to regenerate the favicon files. Run `python scripts/audit-live.py ../seo-live-audit-2026-12-12.json` after deployment to check public pages and icons; see `SEO.md` for the scope and remaining Search Console work.

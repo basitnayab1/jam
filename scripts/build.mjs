@@ -6,36 +6,43 @@ import {createHash} from 'node:crypto';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = file => readFile(path.join(root, file), 'utf8');
 const write = (file, value) => writeFile(path.join(root, file), value, 'utf8');
-const origin = 'https://quicktvpakage.uk';
+const origin = 'https://www.quicktvpakage.uk';
 const title = '4K & 8K TV Packages UK | QuickTV Pakage';
 const description = 'Compare UK TV packages: 4K from £16 for 1 month, £45 for 6 months or £60 yearly. Explore the £80 yearly 8K plan and order with QuickTV Pakage on WhatsApp.';
 const videos = JSON.parse(await read('src/videos.json'));
 const pages = JSON.parse(await read('src/pages.json'));
 const movies=JSON.parse(await read('src/movies.json'));
+const articles=JSON.parse(await read('src/articles.json'));
 await write('dist/cinema.js',(await read('src/cinema.js')).replace('__MOVIES__',JSON.stringify(movies)));
 await write('dist/cinema-ring.js',await read('src/cinema-ring.js'));
-const motionVersion=createHash('sha256').update(await read('dist/motion.css')).update(await read('dist/motion.js')).update(await read('dist/cinema.css')).update(await read('dist/cinema.js')).update(await read('dist/cinema-ring.js')).digest('hex').slice(0,10);
+const motionVersion=createHash('sha256').update(await read('dist/motion.css')).update(await read('dist/motion.js')).update(await read('dist/cinema.css')).update(await read('dist/cinema.js')).update(await read('dist/cinema-ring.js')).update(await read('dist/pages.css')).update(await read('dist/blocks.css')).update(await read('dist/style.css')).digest('hex').slice(0,10);
 const escape = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const header = await read('src/shared/header.html');
 const footer = await read('src/shared/footer.html');
-const org = {'@type':'Organization','@id':`${origin}/#organization`,name:'QuickTV Pakage',url:origin+'/',logo:{'@type':'ImageObject',url:origin+'/assets/favicon.svg'},telephone:'+44 7754 271228',areaServed:{'@type':'Country',name:'United Kingdom'},contactPoint:{'@type':'ContactPoint',telephone:'+44 7754 271228',contactType:'customer service',areaServed:'GB',availableLanguage:'English'}};
+const org = {'@type':'Organization','@id':`${origin}/#organization`,name:'QuickTV Pakage',url:origin+'/',logo:{'@type':'ImageObject',url:origin+'/assets/icon-512.png',width:512,height:512},telephone:'+44 7754 271228',areaServed:{'@type':'Country',name:'United Kingdom'},contactPoint:{'@type':'ContactPoint',telephone:'+44 7754 271228',contactType:'customer service',areaServed:'GB',availableLanguage:'English'}};
 const website = {'@type':'WebSite','@id':`${origin}/#website`,url:origin+'/',name:'QuickTV Pakage',inLanguage:'en-GB',publisher:{'@id':org['@id']}};
 const jsonld = graph => `<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':graph},null,2).replaceAll('<','\\u003c')}</script>`;
-function head({pageTitle=title,pageDescription=description,url=origin+'/',image='https://www.quicktvpakage.uk/assets/quicktv-share-v2.png',prefix='',graph=[]}={}) {
+function head({pageTitle=title,pageDescription=description,url=origin+'/',image='https://www.quicktvpakage.uk/assets/quicktv-share-v2.png',prefix='',graph=[],ogType='website'}={}) {
   return `<!doctype html><html lang="en-GB"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(pageTitle)}</title><meta name="description" content="${escape(pageDescription)}">
 <meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1">
 <link rel="canonical" href="${url}"><meta name="theme-color" content="#0a1016">
-<meta property="og:type" content="website"><meta property="og:locale" content="en_GB">
+<meta property="og:type" content="${ogType}"><meta property="og:locale" content="en_GB">
 <meta property="og:url" content="${url}"><meta property="og:site_name" content="QuickTV Pakage">
 <meta property="og:title" content="${escape(pageTitle)}"><meta property="og:description" content="${escape(pageDescription)}">
 <meta property="og:image" content="${image}"><meta property="og:image:secure_url" content="${image}"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="QuickTV Pakage logo — 4K and 8K TV packages in the United Kingdom">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escape(pageTitle)}">
 <meta name="twitter:description" content="${escape(pageDescription)}"><meta name="twitter:image" content="${image}"><meta name="twitter:image:alt" content="QuickTV Pakage logo">
+<link rel="icon" href="${prefix}favicon.ico" sizes="any">
+<link rel="icon" href="${prefix}assets/favicon-64.png" type="image/png" sizes="64x64">
 <link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${prefix}assets/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="${prefix}site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="${prefix}template-base.css"><link rel="stylesheet" href="${prefix}style.css"><link rel="stylesheet" href="${prefix}blocks.css"><link rel="stylesheet" href="${prefix}pages.css"><link rel="stylesheet" href="${prefix}motion.css?v=${motionVersion}">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&amp;family=Manrope:wght@400;500;600;650;700;750;800&amp;display=swap">
+${url===origin+'/'?'<link rel="preload" as="image" href="'+prefix+'assets/mountains.webp" fetchpriority="high">':''}
+<link rel="stylesheet" href="${prefix}template-base.css"><link rel="stylesheet" href="${prefix}style.css?v=${motionVersion}"><link rel="stylesheet" href="${prefix}blocks.css?v=${motionVersion}"><link rel="stylesheet" href="${prefix}pages.css?v=${motionVersion}"><link rel="stylesheet" href="${prefix}motion.css?v=${motionVersion}">
 <link rel="stylesheet" href="${prefix}cinema.css?v=${motionVersion}"><script src="${prefix}cinema.js?v=${motionVersion}" defer></script><script src="${prefix}app.js" defer></script><script src="${prefix}motion.js?v=${motionVersion}" defer></script>${jsonld(graph)}</head><body><a class="skip-link" href="#main">Skip to content</a>`;
 }
 function chatLinks(html) {
@@ -53,7 +60,7 @@ function sharedAt(html,prefix,active='') {
   });
 }
 function blockAt(html,prefix) {
-  return html.replace(/\b(src|poster|href)="((?:assets|guides)\/[^\"]*)"/g,`$1="${prefix}$2"`);
+  return html.replace(/\b(src|poster|href)="((?:assets|guides|blog)\/[^\"]*)"/g,`$1="${prefix}$2"`);
 }
 const offers = [['4K 1 month',16,'1-month 4K TV package'],['4K 6 months',45,'6-month 4K TV package'],['4K 12 months',60,'12-month 4K TV package'],['8K 12 months',80,'12-month 8K TV package']].map(([name,price,note])=>({'@type':'Offer',name,price,priceCurrency:'GBP',url:origin+'/tv-packages/#plans',description:note,seller:{'@id':org['@id']}}));
 const homeGraph = [org,website,{'@type':'WebPage','@id':origin+'/#webpage',url:origin+'/',name:title,description,inLanguage:'en-GB',isPartOf:{'@id':website['@id']},about:{'@id':origin+'/#service'}},{'@type':'Service','@id':origin+'/#service',name:'QuickTV Pakage TV packages',serviceType:'4K and 8K TV subscription packages',provider:{'@id':org['@id']},areaServed:{'@type':'Country',name:'United Kingdom'},offers}];
@@ -106,8 +113,26 @@ for(const video of videos) {
   await mkdir(path.join(root,'dist/guides',video.slug),{recursive:true});
   await write(`dist/guides/${video.slug}/index.html`,chatLinks(head({pageTitle:video.name+' | QuickTV Pakage',pageDescription:video.seoDescription,url,prefix,graph})+sharedAt(header,prefix,'video-guides')+main+sharedAt(footer,prefix)+'</body></html>\n'));
 }
+const articleCards=(prefix)=>articles.map(article=>`<article class="reading-card"><span class="reading-category">${escape(article.category)}</span><h2><a href="${prefix}${article.slug}/">${escape(article.title)}</a></h2><p>${escape(article.summary)}</p><span class="reading-date">12 December 2026</span><a class="text-link lime" href="${prefix}${article.slug}/">Read the guide <span aria-hidden="true">→</span></a></article>`).join('');
+const blogUrl=origin+'/blog/';
+const blogDescription='Practical UK TV buying guides: compare package prices and durations, understand 4K vs 8K, and check your TV or streaming device before ordering.';
+const blogGraph=[org,website,{'@type':'CollectionPage','@id':blogUrl+'#webpage',url:blogUrl,name:'TV Buying Guides | QuickTV Pakage',description:blogDescription,isPartOf:{'@id':website['@id']}},{'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:origin+'/'},{'@type':'ListItem',position:2,name:'TV buying guides',item:blogUrl}]},{'@type':'ItemList',name:'TV buying guides',itemListElement:articles.map((article,i)=>({'@type':'ListItem',position:i+1,name:article.title,url:blogUrl+article.slug+'/'}))}];
+await mkdir(path.join(root,'dist/blog'),{recursive:true});
+await write('dist/blog/index.html',chatLinks(head({pageTitle:'TV Buying Guides: Packages, 4K & 8K | QuickTV Pakage',pageDescription:blogDescription,url:blogUrl,prefix:'../',graph:blogGraph})+sharedAt(header,'../')+`<main id="main" class="standalone-page"><section class="page-intro wrap"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">Home</a><span aria-hidden="true">/</span><span aria-current="page">TV buying guides</span></nav><div class="eyebrow">Read Before You Choose</div><h1>TV Buying Guides.<br><em>A Clearer Choice.</em></h1><p>Compare the cost, understand the picture quality, and prepare the right questions about your setup.</p></section><section class="wrap reading-grid" aria-label="TV buying articles">${articleCards('')}</section><section class="wrap page-contact"><div><h2>Ready To Compare?</h2><p>See the current prices, then ask about your device and preferred content.</p></div><a class="button" href="../tv-packages/">Compare TV packages</a></section></main>`+sharedAt(footer,'../')+'</body></html>\n'));
+for(const article of articles){
+ const prefix='../../',url=blogUrl+article.slug+'/';
+ const body=await read(`src/articles/${article.slug}.html`);
+ const words=body.replace(/<[^>]+>/g,' ').split(/\s+/).filter(Boolean).length;
+ const minutes=Math.max(1,Math.ceil(words/220));
+ const articleSchema={'@type':'BlogPosting','@id':url+'#article',headline:article.title,description:article.description,image:[origin+'/assets/quicktv-share-v2.png'],datePublished:article.date+'T00:00:00+00:00',dateModified:article.date+'T00:00:00+00:00',author:{'@id':org['@id']},publisher:{'@id':org['@id']},mainEntityOfPage:url,inLanguage:'en-GB',wordCount:words,articleSection:article.category};
+ const graph=[org,website,{'@type':'WebPage','@id':url+'#webpage',url,name:article.title,isPartOf:{'@id':website['@id']},mainEntity:{'@id':articleSchema['@id']}},articleSchema,{'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:origin+'/'},{'@type':'ListItem',position:2,name:'TV buying guides',item:blogUrl},{'@type':'ListItem',position:3,name:article.title,item:url}]}];
+ const other=articles.find(item=>item.slug!==article.slug);
+ const main=`<main id="main" class="standalone-page"><article class="reading-article"><header class="page-intro wrap article-intro"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../">Home</a><span aria-hidden="true">/</span><a href="../">TV buying guides</a></nav><div class="eyebrow">${escape(article.category)}</div><h1>${escape(article.title)}</h1><p>${escape(article.summary)}</p><div class="article-byline"><span>By QuickTV Pakage</span><time datetime="${article.date}">12 December 2026</time><span>${minutes} minute read</span></div></header><div class="wrap article-layout"><aside class="article-toc"><strong>In This Guide</strong><nav aria-label="On this page">${article.sections.map(([id,label])=>`<a href="#${id}">${escape(label)}</a>`).join('')}</nav><a class="text-link lime" href="../../tv-packages/">See current prices →</a></aside><div class="article-content">${body}<section class="article-related" aria-label="Related article"><span class="eyebrow">Read Next</span><h2><a href="../${other.slug}/">${escape(other.title)}</a></h2><p>${escape(other.summary)}</p></section><div class="article-contact"><h2>Have A Question About Your Setup?</h2><p>Ask us to confirm the package, device and included content before ordering.</p><a class="button" data-chat="Hi QuickTV Pakage, I read your ${escape(article.category.toLowerCase())}. Can you help me check a TV package and my device?">Ask on WhatsApp</a></div></div></div></article></main>`;
+ await mkdir(path.join(root,'dist/blog',article.slug),{recursive:true});
+ await write(`dist/blog/${article.slug}/index.html`,chatLinks(head({pageTitle:article.metaTitle,pageDescription:article.description,url,prefix,graph,ogType:'article'})+sharedAt(header,prefix)+main+sharedAt(footer,prefix)+'</body></html>\n'));
+}
 await write('dist/robots.txt',`User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`);
 const videoEntries=videos.map(video=>`  <url><loc>${origin}/guides/${video.slug}/</loc><video:video><video:thumbnail_loc>${origin}/assets/videos/${video.slug}.jpg</video:thumbnail_loc><video:title>${escape(video.name)}</video:title><video:description>${escape(video.description)}</video:description><video:content_loc>${origin}/assets/videos/${video.slug}.mp4</video:content_loc><video:duration>24</video:duration><video:publication_date>${video.uploadDate}</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video></url>`);
-const pageEntries=pages.map(page=>`  <url><loc>${origin}/${page.slug}/</loc></url>`);
+const pageEntries=[...pages.map(page=>`  <url><loc>${origin}/${page.slug}/</loc></url>`),`  <url><loc>${origin}/blog/</loc><lastmod>2026-12-12</lastmod></url>`,...articles.map(article=>`  <url><loc>${origin}/blog/${article.slug}/</loc><lastmod>${article.date}</lastmod></url>`)];
 await write('dist/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n  <url><loc>${origin}/</loc></url>\n${pageEntries.join('\n')}\n${videoEntries.join('\n')}\n</urlset>\n`);
-console.log(`Built ${order.length} homepage blocks, ${pages.length} navigation pages, ${videos.length} video guide pages, robots.txt and sitemap.xml.`);
+console.log(`Built ${order.length} homepage blocks, ${pages.length} navigation pages, ${videos.length} video guide pages, ${articles.length} articles and blog hub, robots.txt and sitemap.xml.`);

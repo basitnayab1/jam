@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://quicktvpakage.uk/sitemap.xml
+Sitemap: https://www.quicktvpakage.uk/sitemap.xml
