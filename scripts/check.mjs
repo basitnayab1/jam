@@ -103,3 +103,26 @@ const touch=await readFile(path.join(root,'assets/apple-touch-icon.png'));assert
 const ico=await readFile(path.join(root,'favicon.ico'));assert.equal(ico.readUInt16LE(2),1,'valid ICO type');
 for(const canonical of canonicals)assert(sitemap.includes(`<loc>${canonical}</loc>`),`canonical included in sitemap: ${canonical}`);
 console.log('PASS article schema, canonical sitemap coverage and favicon sizes');
+
+// Search and reading links should land on real sections, not just real files.
+const pageIds=new Map();
+for(const page of pages){
+ const html=await readFile(path.join(root,page),'utf8');
+ pageIds.set(path.resolve(root,page),new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(match=>match[1])));
+}
+for(const page of pages){
+ const html=await readFile(path.join(root,page),'utf8');
+ for(const match of html.matchAll(/href="([^"\s]*#[^"\s]+)"/g)){
+  const href=match[1];if(/^(https?:|tel:|mailto:)/.test(href))continue;
+  const [file,fragment]=href.split('#');if(!fragment)continue;
+  let target=path.resolve(root,path.dirname(page),file||path.basename(page));
+  if(file.endsWith('/'))target=path.join(target,'index.html');
+  assert(pageIds.get(target)?.has(decodeURIComponent(fragment)),`${page}: working section link ${href}`);
+ }
+}
+for(const family of ['dm-sans','manrope']){
+ const data=await readFile(path.join(root,`assets/fonts/${family}-latin-variable.woff2`));
+ assert.equal(data.toString('ascii',0,4),'wOF2',`${family}: valid local web font`);
+ assert((await readFile(path.join(root,`assets/fonts/${family}-OFL.txt`),'utf8')).includes('SIL OPEN FONT LICENSE'),`${family}: license bundled`);
+}
+console.log('PASS internal section links and licensed local web fonts');

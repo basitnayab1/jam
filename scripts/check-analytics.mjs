@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFile} from 'node:fs/promises';
 const source=await readFile(new URL('../dist/analytics.js',import.meta.url),'utf8');
-function browser(saved){
+function browser(saved,hostname='www.quicktvpakage.uk'){
  const scripts=[],cleared=[],listeners={},storage=new Map();
  if(saved)storage.set('quicktv-analytics-consent-v1',JSON.stringify(saved));
  const button=value=>({dataset:{analyticsChoice:value},addEventListener(type,fn){this[type]=fn;},focus(){}});
@@ -10,6 +10,9 @@ function browser(saved){
  const banner={hidden:true,querySelector(){return reject;}};
  const document={title:'UK TV packages',referrer:'https://example.org/article?email=private@example.org',head:{appendChild(script){scripts.push(script);}},createElement(){return {dataset:{}};},querySelector(){return banner;},querySelectorAll(selector){return selector==='[data-analytics-choice]'?[accept,reject]:[settings];},addEventListener(type,fn){listeners[type]=fn;},get cookie(){return '_ga=123; _ga_TEST=456; other=789';},set cookie(value){cleared.push(value);}};
  const window={location:{origin:'https://www.quicktvpakage.uk',pathname:'/contact/',hostname:'www.quicktvpakage.uk',href:'https://www.quicktvpakage.uk/contact/?email=private@example.org#private',reload(){window.reloaded=true;}},addEventListener(type,fn){listeners[type]=fn;}};
+ window.location.hostname=hostname;
+ window.location.origin='https://'+hostname;
+ window.location.href=window.location.origin+'/contact/?email=private@example.org#private';
  const localStorage={getItem:key=>storage.get(key)||null,setItem:(key,value)=>storage.set(key,value)};
  vm.runInNewContext(source,{window,document,localStorage,URL,Date,JSON,Number});
  const events=()=>Array.from(window.dataLayer||[],args=>Array.from(args));
@@ -51,4 +54,12 @@ assert.equal(browser({value:'granted',at:Date.now()}).scripts.length,1,'Saved co
 const expired=browser({value:'granted',at:Date.now()-181*86400000});
 assert.equal(expired.scripts.length,0,'Expired consent does not enable tracking');
 assert(!expired.banner.hidden,'Expired consent requests a fresh choice');
-console.log('PASS analytics: consent gate, saved/expired choices, withdrawal, ad denial, sanitized URLs and contact events');
+for(const hostname of ['localhost','127.0.0.1','quicktv-three.vercel.app','www.quicktvpakage.uk.example.org']){
+ const preview=browser({value:'granted',at:Date.now()},hostname);
+ preview.accept.click();
+ preview.click('https://wa.me/447754271228?text=private');
+ assert.equal(preview.scripts.length,0,`${hostname}: no production tag on preview or unrelated host`);
+ assert.equal(preview.events().length,0,`${hostname}: no preview telemetry even with saved consent`);
+}
+assert.equal(browser({value:'granted',at:Date.now()},'quicktvpakage.uk').scripts.length,1,'Exact apex production hostname is supported');
+console.log('PASS analytics: production host gate, consent, withdrawal, ad denial, sanitized URLs and contact events');

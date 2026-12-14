@@ -1,6 +1,7 @@
 (() => {
   const id = 'G-0YS8Z9LZGE';
   if (!/^G-[A-Z0-9]+$/.test(id)) return;
+  const productionHost = ['www.quicktvpakage.uk', 'quicktvpakage.uk'].includes(window.location.hostname);
   const preferenceKey = 'quicktv-analytics-consent-v1';
   const lifetime = 180 * 24 * 60 * 60 * 1000;
   const banner = document.querySelector('[data-analytics-banner]');
@@ -19,7 +20,7 @@
     if (enabled) window.gtag('event', name, {send_to: id, ...params});
   }
   function start() {
-    if (enabled) return;
+    if (!productionHost || enabled) return;
     enabled = true;
     window['ga-disable-' + id] = false;
     if (loaded) return;

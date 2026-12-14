@@ -129,3 +129,5 @@ Business-specific privacy, cancellation/refund and fulfilment terms still requir
 - Samsung UHD video reference: https://developer.samsung.com/smarttv/develop/guides/multimedia/4k-8k-uhd-video.html
 - Amazon Fire TV 4K guidance: https://digprjsurvey.amazon.co.uk/csad/help/node/G201859000
 - Ofcom Wi-Fi guidance: https://www.ofcom.org.uk/phones-and-broadband/coverage-and-speeds/advice-for-consumers/improving-your-wifi-experience
+
+Latest extended review: [14 December 2026 extended SEO work](SEO-EXTENDED-2026-12-14.md) — 15 canonical pages, four articles, local fonts, mobile/desktop lab results and authenticated Search Console/GA4 observations. Earlier counts in this document describe their original review dates.

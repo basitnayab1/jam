@@ -34,7 +34,7 @@ for file in ['/robots.txt','/favicon.ico','/assets/favicon-64.png','/assets/appl
 missing=BASE+'/seo-audit-page-that-does-not-exist/'
 try:code,*_=get(missing)
 except urllib.error.HTTPError as error:code=error.code
-report={'checkedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'site':BASE,'sitemapStatus':status,'pageCount':len(urls),'pages':pages,'assets':assets,'missingPageStatus':code,'limitations':['No Search Console account access or indexing confirmation.','No field Core Web Vitals or ranking measurement.','No search-volume or backlink-tool dataset.']}
+report={'checkedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'site':BASE,'sitemapStatus':status,'pageCount':len(urls),'pages':pages,'assets':assets,'missingPageStatus':code,'limitations':['HTTP-only audit; indexing status requires a separate Search Console inspection.','No field Core Web Vitals or ranking measurement.','No search-volume or backlink-tool dataset.']}
 if len(sys.argv)>1:
  from pathlib import Path
  Path(sys.argv[1]).write_text(json.dumps(report,indent=2),encoding='utf8')
