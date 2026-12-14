@@ -26,6 +26,8 @@ Implemented:
 - Increased footer link and Cookie settings targets to at least 44px. The mobile accessibility score moved from 96 to 100 in the measured run.
 - Preserved the approved cinema ring, particles, hover effects, scrolling behaviour and autoplay controls.
 
+The separate device-page mobile run scored 100 Performance, 100 Accessibility and 100 Best Practices, but 92 SEO because the initially hidden prepared-message anchor lacked an href. A real fallback URL was added, deployed and verified in production; the rendered page now has zero anchors without destinations. The validator now checks this for every page. Subsequent PageSpeed attempts returned “Unable to resolve” while direct HTTPS audits and browser visits succeeded, so a new post-fix device-page score is not claimed. [Initial device run](https://pagespeed.web.dev/analysis/https-www-quicktvpakage-uk-your-device/ig79ttlqvlbevub7h6n0lb?form_factor=mobile).
+
 ## More useful content and navigation
 
 - Added `/blog/tv-streaming-buffering-checklist-uk/`: an original troubleshooting guide with comparison steps, a diagnostic table, a fault-report template and links to Ofcom guidance. It distinguishes connection, Wi-Fi, device, app and source problems without promising a universal speed or a guaranteed fix.
@@ -82,3 +84,5 @@ Private account observations and crawl receipts remain beside the repository: `.
 6. Maintain existing content when prices, app instructions or requirements change. An update date should reflect a substantive change, not an automatic freshness refresh.
 
 First-page placement remains a goal, not a promised outcome. Technical checks now pass strongly; relevance, business evidence, reputation and sustained useful content still matter.
+
+The final browser regression check confirmed the cinema WebGL canvas, next-film selection, pause/resume and autoplay/loop/muted defaults on all four videos. Both static upload ZIPs were refreshed with 93 files and passed ZIP CRC checks. Page roles and future query decisions are mapped in [SEO-PAGE-MAP.md](SEO-PAGE-MAP.md).
