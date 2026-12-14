@@ -13,6 +13,7 @@ for(const page of pages){
   const file=path.join(root,page),html=await readFile(file,'utf8');
   assert.equal([...html.matchAll(/<h1\b/gi)].length,1,`${page}: exactly one H1`);
   assert.equal([...html.matchAll(/<title>/gi)].length,1,`${page}: exactly one title`);
+  for(const anchor of html.matchAll(/<a\b[^>]*>/gi))assert(/\bhref="[^"]+"/.test(anchor[0]),`${page}: every rendered link has a crawlable destination`);
   const pageTitle=html.match(/<title>(.*?)<\/title>/)?.[1];
   assert(!titles.has(pageTitle),`${page}: unique title`);titles.add(pageTitle);
   assert(!/\{\{[\w-]+\}\}/.test(html),`${page}: all block placeholders rendered`);
