@@ -32,6 +32,10 @@
         "questions",
         "Quick answers"
       ]
+    ],
+    "related": [
+      "monthly-vs-yearly-tv-packages-uk",
+      "4k-vs-8k-tv-streaming-checklist"
     ]
   },
   {
@@ -67,6 +71,10 @@
         "message",
         "What to ask"
       ]
+    ],
+    "related": [
+      "tv-streaming-buffering-checklist-uk",
+      "how-to-choose-tv-package-uk"
     ]
   },
   {
@@ -102,6 +110,53 @@
         "questions",
         "Price questions"
       ]
+    ],
+    "related": [
+      "how-to-choose-tv-package-uk",
+      "4k-vs-8k-tv-streaming-checklist"
+    ]
+  },
+  {
+    "slug": "tv-streaming-buffering-checklist-uk",
+    "title": "TV Streaming Buffering? A Practical UK Troubleshooting Checklist",
+    "metaTitle": "TV Streaming Buffering Checklist UK | QuickTV Pakage",
+    "description": "Work through TV buffering step by step: compare apps and devices, check Wi-Fi, record the fault and prepare useful details before buying another TV plan.",
+    "category": "Troubleshooting guide",
+    "date": "2026-12-14",
+    "summary": "Narrow down a playback problem with a repeatable checklist and a clear fault report.",
+    "sections": [
+      [
+        "start",
+        "Start here"
+      ],
+      [
+        "scope",
+        "What is affected?"
+      ],
+      [
+        "connection",
+        "Broadband and Wi-Fi"
+      ],
+      [
+        "simple-checks",
+        "One change at a time"
+      ],
+      [
+        "quality",
+        "Quality and reliability"
+      ],
+      [
+        "record",
+        "Your fault record"
+      ],
+      [
+        "questions",
+        "Buffering questions"
+      ]
+    ],
+    "related": [
+      "4k-vs-8k-tv-streaming-checklist",
+      "how-to-choose-tv-package-uk"
     ]
   }
 ]
