@@ -1,4 +1,107 @@
 [
- {"slug":"how-to-choose-tv-package-uk","title":"How to Choose a TV Package in the UK","metaTitle":"How to Choose a UK TV Package | QuickTV Pakage","description":"Compare UK TV package prices, durations, device checks and connection limits. Use a practical checklist before choosing your 4K or 8K plan.","category":"Buying guide","date":"2026-12-12","summary":"Compare the total price, duration, devices and included content before choosing a plan.","sections":[["start-with-viewing","Your viewing needs"],["compare-total-price","Prices and durations"],["check-picture","4K and 8K labels"],["device-and-internet","Device and internet checks"],["before-payment","Before payment"],["questions","Quick answers"]]},
- {"slug":"4k-vs-8k-tv-streaming-checklist","title":"4K vs 8K TV Streaming: What to Check First","metaTitle":"4K vs 8K TV Streaming Checklist | QuickTV Pakage","description":"Understand 4K and 8K TV resolution, then check your screen, streaming device, app, HDMI connection and broadband before ordering a package.","category":"Device guide","date":"2026-12-12","summary":"Check the complete path from source video to your screen before choosing a resolution.","sections":[["short-answer","The short answer"],["resolution","4K and 8K explained"],["source","Source content"],["playback-device","Devices and apps"],["network","Your connection"],["message","What to ask"]]}
+  {
+    "slug": "how-to-choose-tv-package-uk",
+    "title": "How to Choose a TV Package in the UK",
+    "metaTitle": "How to Choose a UK TV Package | QuickTV Pakage",
+    "description": "Compare UK TV package prices, durations, device checks and connection limits. Use a practical checklist before choosing your 4K or 8K plan.",
+    "category": "Buying guide",
+    "date": "2026-12-12",
+    "summary": "Compare the total price, duration, devices and included content before choosing a plan.",
+    "sections": [
+      [
+        "start-with-viewing",
+        "Your viewing needs"
+      ],
+      [
+        "compare-total-price",
+        "Prices and durations"
+      ],
+      [
+        "check-picture",
+        "4K and 8K labels"
+      ],
+      [
+        "device-and-internet",
+        "Device and internet checks"
+      ],
+      [
+        "before-payment",
+        "Before payment"
+      ],
+      [
+        "questions",
+        "Quick answers"
+      ]
+    ]
+  },
+  {
+    "slug": "4k-vs-8k-tv-streaming-checklist",
+    "title": "4K vs 8K TV Streaming: What to Check First",
+    "metaTitle": "4K vs 8K TV Streaming Checklist | QuickTV Pakage",
+    "description": "Understand 4K and 8K TV resolution, then check your screen, streaming device, app, HDMI connection and broadband before ordering a package.",
+    "category": "Device guide",
+    "date": "2026-12-12",
+    "summary": "Check the complete path from source video to your screen before choosing a resolution.",
+    "sections": [
+      [
+        "short-answer",
+        "The short answer"
+      ],
+      [
+        "resolution",
+        "4K and 8K explained"
+      ],
+      [
+        "source",
+        "Source content"
+      ],
+      [
+        "playback-device",
+        "Devices and apps"
+      ],
+      [
+        "network",
+        "Your connection"
+      ],
+      [
+        "message",
+        "What to ask"
+      ]
+    ]
+  },
+  {
+    "slug": "monthly-vs-yearly-tv-packages-uk",
+    "title": "Monthly vs Yearly TV Packages in the UK: Compare the Cost",
+    "metaTitle": "Monthly vs Yearly TV Packages UK: Costs | QuickTV Pakage",
+    "description": "Compare one-month, six-month and yearly TV package costs. See total prices, monthly equivalents and worked 4K/8K examples before choosing your UK TV plan.",
+    "category": "Price guide",
+    "date": "2026-12-14",
+    "summary": "Compare upfront costs and monthly equivalents, with worked examples using the four listed QuickTV Pakage plans.",
+    "sections": [
+      [
+        "short-answer",
+        "The short answer"
+      ],
+      [
+        "price-table",
+        "Prices at a glance"
+      ],
+      [
+        "worked-examples",
+        "Worked examples"
+      ],
+      [
+        "duration-fit",
+        "Choose your duration"
+      ],
+      [
+        "before-payment",
+        "Before payment"
+      ],
+      [
+        "questions",
+        "Price questions"
+      ]
+    ]
+  }
 ]
