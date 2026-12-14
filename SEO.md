@@ -1,5 +1,7 @@
 # SEO implementation — 12 December 2026
 
+Latest follow-up: [14 December review](SEO-REVIEW-2026-12-14.md). The site now has fourteen public pages and three articles, with additional internal links, dynamic publication dates and a smaller mobile hero image. Historical account observations below remain dated 12 December; this follow-up does not claim a new Google ranking or indexing total.
+
 Production host: https://www.quicktvpakage.uk/
 
 ## Scope and evidence
