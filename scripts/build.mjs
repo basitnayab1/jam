@@ -20,7 +20,10 @@ if(!/^G-[A-Z0-9]+$/.test(analytics.measurementId))throw new Error('Invalid GA4 m
 await write('dist/analytics.js',(await read('src/analytics.js')).replace('__MEASUREMENT_ID__',analytics.measurementId));
 await write('dist/cinema.js',(await read('src/cinema.js')).replace('__MOVIES__',JSON.stringify(movies)));
 await write('dist/cinema-ring.js',await read('src/cinema-ring.js'));
-const motionVersion=createHash('sha256').update(await read('dist/motion.css')).update(await read('dist/motion.js')).update(await read('dist/cinema.css')).update(await read('dist/cinema.js')).update(await read('dist/cinema-ring.js')).update(await read('dist/pages.css')).update(await read('dist/blocks.css')).update(await read('dist/style.css')).update(await read('dist/analytics.js')).update(await read('dist/analytics.css')).digest('hex').slice(0,10);
+// Keep the existing cascade order while avoiding seven blocking stylesheet requests.
+const styleSources=['fonts.css','template-base.css','style.css','blocks.css','pages.css','motion.css','cinema.css','analytics.css'];
+await write('dist/site.css',(await Promise.all(styleSources.map(file=>read('dist/'+file)))).join('\n'));
+const motionVersion=createHash('sha256').update(await read('dist/motion.css')).update(await read('dist/motion.js')).update(await read('dist/cinema.css')).update(await read('dist/cinema.js')).update(await read('dist/cinema-ring.js')).update(await read('dist/pages.css')).update(await read('dist/blocks.css')).update(await read('dist/style.css')).update(await read('dist/analytics.js')).update(await read('dist/analytics.css')).update(await read('dist/site.css')).digest('hex').slice(0,10);
 const escape = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const header = await read('src/shared/header.html');
 const footer = await read('src/shared/footer.html') + await read('src/shared/analytics-consent.html');
@@ -45,11 +48,10 @@ function head({pageTitle=title,pageDescription=description,url=origin+'/',image=
 <link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${prefix}assets/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="${prefix}site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&amp;family=Manrope:wght@400;500;600;650;700;750;800&amp;display=swap">
+<link rel="preload" href="${prefix}assets/fonts/dm-sans-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${prefix}assets/fonts/manrope-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
 ${url===origin+'/'?'<link rel="preload" as="image" href="'+prefix+'assets/mountains-mobile.webp" media="(max-width:800px)" fetchpriority="high"><link rel="preload" as="image" href="'+prefix+'assets/mountains.webp" media="(min-width:801px)" fetchpriority="high">':''}
-<link rel="stylesheet" href="${prefix}template-base.css"><link rel="stylesheet" href="${prefix}style.css?v=${motionVersion}"><link rel="stylesheet" href="${prefix}blocks.css?v=${motionVersion}"><link rel="stylesheet" href="${prefix}pages.css?v=${motionVersion}"><link rel="stylesheet" href="${prefix}motion.css?v=${motionVersion}">
-<link rel="stylesheet" href="${prefix}cinema.css?v=${motionVersion}"><script src="${prefix}cinema.js?v=${motionVersion}" defer></script><script src="${prefix}app.js" defer></script><script src="${prefix}motion.js?v=${motionVersion}" defer></script><link rel="stylesheet" href="${prefix}analytics.css?v=${motionVersion}"><script src="${prefix}analytics.js?v=${motionVersion}" defer></script>${jsonld(graph)}</head><body><a class="skip-link" href="#main">Skip to content</a>`;
+<link rel="stylesheet" href="${prefix}site.css?v=${motionVersion}"><script src="${prefix}cinema.js?v=${motionVersion}" defer></script><script src="${prefix}app.js" defer></script><script src="${prefix}motion.js?v=${motionVersion}" defer></script><script src="${prefix}analytics.js?v=${motionVersion}" defer></script>${jsonld(graph)}</head><body><a class="skip-link" href="#main">Skip to content</a>`;
 }
 function chatLinks(html) {
   return html.replace(/<a\b([^>]*?)data-chat="([^"]*)"([^>]*)>/g, (_,before,message,after) => {
