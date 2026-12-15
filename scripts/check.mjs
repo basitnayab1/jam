@@ -35,8 +35,10 @@ for(const page of pages){
     assert(video.transcript.length>200,`${page}: video transcript`);
     assert(html.indexOf('class="guide-player"')<html.indexOf('class="guide-lead"'),`${page}: primary video precedes the long description`);
     assert(html.includes(`data-watch-video src="${video.contentUrl}"`),`${page}: canonical video source is present in initial HTML`);
-    for(const clip of video.hasPart){
-      assert(clip.startOffset>=0&&clip.endOffset>clip.startOffset&&clip.endOffset<=24,`${page}: chapter stays inside the video`);
+    const clipDuration=Number(/^PT(\d+)S$/.exec(video.duration)?.[1]);
+    if(clipDuration<30)assert(!video.hasPart,`${page}: short video does not claim Google key-moment eligibility`);
+    for(const clip of video.hasPart||[]){
+      assert(clip.startOffset>=0&&clip.endOffset>clip.startOffset&&clip.endOffset<=clipDuration,`${page}: chapter stays inside the video`);
       assert.equal(new URL(clip.url).origin+new URL(clip.url).pathname,canonical,`${page}: chapter URL belongs to this watch page`);
       assert(html.includes(`href="?t=${clip.startOffset}"`),`${page}: structured chapter has a visible link`);
     }
