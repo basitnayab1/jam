@@ -131,3 +131,5 @@ Business-specific privacy, cancellation/refund and fulfilment terms still requir
 - Ofcom Wi-Fi guidance: https://www.ofcom.org.uk/phones-and-broadband/coverage-and-speeds/advice-for-consumers/improving-your-wifi-experience
 
 Latest extended review: [14 December 2026 extended SEO work](SEO-EXTENDED-2026-12-14.md) — 15 canonical pages, four articles, local fonts, mobile/desktop lab results and authenticated Search Console/GA4 observations. Earlier counts in this document describe their original review dates.
+
+Latest status: [15 December Search Console follow-up](SEO-UPDATE-2026-12-15.md) — current reported UK search totals, individually confirmed article indexing, revised watch pages and working chapter URLs.
