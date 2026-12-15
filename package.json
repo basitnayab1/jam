@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node server.cjs",
     "build": "node scripts/build.mjs",
-    "check": "node --check dist/cinema-ring.js && node --check dist/cinema.js && node --check dist/device-checklist.js && node --check dist/app.js && node --check dist/motion.js && node --check server.cjs && node --check scripts/build.mjs && node scripts/check.mjs && node scripts/check-analytics.mjs",
+    "check": "node --check dist/cinema-ring.js && node --check dist/cinema.js && node --check dist/watch-guide.js && node --check dist/device-checklist.js && node --check dist/app.js && node --check dist/motion.js && node --check server.cjs && node --check scripts/build.mjs && node scripts/check.mjs && node scripts/check-analytics.mjs && node scripts/check-watch-guide.mjs",
     "render:videos": "python scripts/render-guides.py",
     "render:share": "python scripts/render-share.py",
     "render:icons": "python scripts/render-icons.py"

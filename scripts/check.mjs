@@ -33,6 +33,13 @@ for(const page of pages){
     const video=data['@graph'].find(x=>x['@type']==='VideoObject');
     assert(video?.contentUrl&&video.thumbnailUrl&&video.uploadDate&&video.duration,`${page}: video metadata`);
     assert(video.transcript.length>200,`${page}: video transcript`);
+    assert(html.indexOf('class="guide-player"')<html.indexOf('class="guide-lead"'),`${page}: primary video precedes the long description`);
+    assert(html.includes(`data-watch-video src="${video.contentUrl}"`),`${page}: canonical video source is present in initial HTML`);
+    for(const clip of video.hasPart){
+      assert(clip.startOffset>=0&&clip.endOffset>clip.startOffset&&clip.endOffset<=24,`${page}: chapter stays inside the video`);
+      assert.equal(new URL(clip.url).origin+new URL(clip.url).pathname,canonical,`${page}: chapter URL belongs to this watch page`);
+      assert(html.includes(`href="?t=${clip.startOffset}"`),`${page}: structured chapter has a visible link`);
+    }
     assert(data['@graph'].some(x=>x['@type']==='BreadcrumbList'),`${page}: video guide breadcrumbs`);
   }
   assert(html.includes('assets/favicon-64.png')&&html.includes('apple-touch-icon')&&html.includes('favicon.ico'),`${page}: browser and Apple favicons`);

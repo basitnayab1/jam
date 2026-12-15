@@ -29,7 +29,7 @@
   topButton?.addEventListener('click',()=>window.scrollTo({top:0,behavior:reduced.matches?'instant':'smooth'}));
   updateScroll();
 
-  const revealSelector = '.section-heading, .page-intro, .hero-copy, .plan, .video-card, .device-grid article, .steps article, .detail-grid article, .feature-row, .intro-note, .page-contact, .closing, .guide-player, .guide-transcript article, .order-steps article';
+  const revealSelector = '.section-heading, .page-intro, .hero-copy, .plan, .video-card, .device-grid article, .steps article, .detail-grid article, .feature-row, .intro-note, .page-contact, .closing, .guide-transcript article, .order-steps article';
   const revealElements = [...document.querySelectorAll(revealSelector)];
   let observer;
   const setupReveals = () => {

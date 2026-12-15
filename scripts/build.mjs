@@ -21,10 +21,11 @@ await write('dist/analytics.js',(await read('src/analytics.js')).replace('__MEAS
 await write('dist/cinema.js',(await read('src/cinema.js')).replace('__MOVIES__',JSON.stringify(movies)));
 await write('dist/cinema-ring.js',await read('src/cinema-ring.js'));
 await write('dist/device-checklist.js',await read('src/device-checklist.js'));
+await write('dist/watch-guide.js',await read('src/watch-guide.js'));
 // Keep the existing cascade order while avoiding seven blocking stylesheet requests.
 const styleSources=['fonts.css','template-base.css','style.css','blocks.css','pages.css','motion.css','cinema.css','analytics.css'];
 await write('dist/site.css',(await Promise.all(styleSources.map(file=>read('dist/'+file)))).join('\n'));
-const motionVersion=createHash('sha256').update(await read('dist/motion.css')).update(await read('dist/motion.js')).update(await read('dist/cinema.css')).update(await read('dist/cinema.js')).update(await read('dist/cinema-ring.js')).update(await read('dist/pages.css')).update(await read('dist/blocks.css')).update(await read('dist/style.css')).update(await read('dist/analytics.js')).update(await read('dist/analytics.css')).update(await read('dist/site.css')).update(await read('dist/device-checklist.js')).digest('hex').slice(0,10);
+const motionVersion=createHash('sha256').update(await read('dist/motion.css')).update(await read('dist/motion.js')).update(await read('dist/cinema.css')).update(await read('dist/cinema.js')).update(await read('dist/cinema-ring.js')).update(await read('dist/pages.css')).update(await read('dist/blocks.css')).update(await read('dist/style.css')).update(await read('dist/analytics.js')).update(await read('dist/analytics.css')).update(await read('dist/site.css')).update(await read('dist/device-checklist.js')).update(await read('dist/watch-guide.js')).digest('hex').slice(0,10);
 const escape = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const header = await read('src/shared/header.html');
 const footer = await read('src/shared/footer.html') + await read('src/shared/analytics-consent.html');
@@ -52,7 +53,7 @@ function head({pageTitle=title,pageDescription=description,url=origin+'/',image=
 <link rel="preload" href="${prefix}assets/fonts/dm-sans-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${prefix}assets/fonts/manrope-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
 ${url===origin+'/'?'<link rel="preload" as="image" href="'+prefix+'assets/mountains-mobile.webp" media="(max-width:800px)" fetchpriority="high"><link rel="preload" as="image" href="'+prefix+'assets/mountains.webp" media="(min-width:801px)" fetchpriority="high">':''}
-<link rel="stylesheet" href="${prefix}site.css?v=${motionVersion}"><script src="${prefix}cinema.js?v=${motionVersion}" defer></script><script src="${prefix}app.js" defer></script><script src="${prefix}motion.js?v=${motionVersion}" defer></script><script src="${prefix}analytics.js?v=${motionVersion}" defer></script>${url===origin+'/your-device/'?`<script src="${prefix}device-checklist.js?v=${motionVersion}" defer></script>`:''}${jsonld(graph)}</head><body><a class="skip-link" href="#main">Skip to content</a>`;
+<link rel="stylesheet" href="${prefix}site.css?v=${motionVersion}"><script src="${prefix}cinema.js?v=${motionVersion}" defer></script><script src="${prefix}app.js" defer></script><script src="${prefix}motion.js?v=${motionVersion}" defer></script><script src="${prefix}analytics.js?v=${motionVersion}" defer></script>${url===origin+'/your-device/'?`<script src="${prefix}device-checklist.js?v=${motionVersion}" defer></script>`:''}${url.startsWith(origin+'/guides/')?`<script src="${prefix}watch-guide.js?v=${motionVersion}" defer></script>`:''}${jsonld(graph)}</head><body><a class="skip-link" href="#main">Skip to content</a>`;
 }
 function chatLinks(html) {
   return html.replace(/<a\b([^>]*?)data-chat="([^"]*)"([^>]*)>/g, (_,before,message,after) => {
@@ -109,19 +110,25 @@ for(const video of videos) {
   const prefix='../../';
   const url=`${origin}/guides/${video.slug}/`;
   const base=`${origin}/assets/videos/${video.slug}`;
-  const videoSchema={'@type':'VideoObject','@id':url+'#video',name:video.name,description:video.description,thumbnailUrl:[base+'.webp'],uploadDate:video.uploadDate,duration:video.duration,contentUrl:base+'.mp4',inLanguage:'en-GB',publisher:{'@id':org['@id']},transcript:video.transcript.map(x=>x.title+'. '+x.text).join(' '),mainEntityOfPage:url};
+  const seconds=value=>{const [minutes,seconds]=value.split(':').map(Number);return minutes*60+seconds;};
+  const durationSeconds=Number(/^PT(\d+)S$/.exec(video.duration)?.[1]);
+  const chapters=video.transcript.map((entry,index)=>({...entry,start:seconds(entry.time),end:video.transcript[index+1]?seconds(video.transcript[index+1].time):durationSeconds}));
+  if(chapters.some(entry=>!Number.isFinite(entry.start)||entry.start<0||entry.end<=entry.start||entry.end>durationSeconds))throw new Error('Invalid chapter times in '+video.slug);
+  const videoSchema={'@type':'VideoObject','@id':url+'#video',name:video.name,description:video.description,thumbnailUrl:[base+'.webp'],uploadDate:video.uploadDate,duration:video.duration,contentUrl:base+'.mp4',inLanguage:'en-GB',publisher:{'@id':org['@id']},transcript:video.transcript.map(x=>x.title+'. '+x.text).join(' '),mainEntityOfPage:url,hasPart:chapters.map(entry=>({'@type':'Clip',name:entry.title,startOffset:entry.start,endOffset:entry.end,url:url+'?t='+entry.start}))};
   const breadcrumb={'@type':'BreadcrumbList','@id':url+'#breadcrumb',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:origin+'/'},{'@type':'ListItem',position:2,name:'Video guides',item:origin+'/video-guides/'},{'@type':'ListItem',position:3,name:video.name,item:url}]};
   const graph=[org,website,{'@type':'WebPage','@id':url+'#webpage',url,name:video.name,description:video.description,inLanguage:'en-GB',isPartOf:{'@id':website['@id']},mainEntity:{'@id':videoSchema['@id']},breadcrumb:{'@id':breadcrumb['@id']}},videoSchema,breadcrumb];
   const other=videos.find(x=>x.slug!==video.slug);
-  const main=`<main id="main" class="wrap guide-page">
+  const main=`<main id="main" class="wrap guide-page watch-page">
 <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../">Home</a><span aria-hidden="true">/</span><a href="../../video-guides/">Video guides</a></nav>
-<div class="eyebrow">QUICKTV PAKAGE VIDEO GUIDE · 24 SECONDS</div><h1>${escape(video.heading)}</h1><p class="guide-lead">${escape(video.description)}</p>
-<div class="guide-player"><video autoplay muted loop controls playsinline preload="auto" width="1280" height="720" poster="${prefix}assets/videos/${video.slug}.webp" aria-label="${escape(video.name)}"><source src="${prefix}assets/videos/${video.slug}.mp4" type="video/mp4"><track kind="captions" src="${prefix}assets/videos/${video.slug}.vtt" srclang="en" label="English">Your browser does not support embedded video. <a href="${prefix}assets/videos/${video.slug}.mp4">Open the MP4 guide</a>.</video></div>
+<header class="watch-heading"><div class="eyebrow">WATCH THE GUIDE · 24 SECONDS</div><h1>Watch: ${escape(video.heading)}</h1></header>
+<div class="guide-player" id="watch-player"><video data-watch-video src="${base}.mp4" autoplay muted loop controls playsinline preload="auto" width="1280" height="720" poster="${prefix}assets/videos/${video.slug}.webp" aria-label="${escape(video.name)}"><track kind="captions" src="${prefix}assets/videos/${video.slug}.vtt" srclang="en" label="English">Your browser does not support embedded video. <a href="${prefix}assets/videos/${video.slug}.mp4">Open the MP4 guide</a>.</video></div>
+<p class="guide-lead">${escape(video.description)}</p>
+<nav class="watch-chapters" aria-label="Video chapters">${chapters.map(entry=>`<a href="?t=${entry.start}" data-watch-time="${entry.start}"><span>${entry.time}</span> ${escape(entry.title)}</a>`).join('')}</nav><p class="watch-status" data-watch-status role="status" aria-live="polite"></p>
 <p class="media-note">An original QuickTV Pakage guide. No audio; English captions and the complete transcript are provided below.</p>
 <section class="guide-transcript" aria-labelledby="transcript-title"><div class="eyebrow">READ AT YOUR OWN PACE</div><h2 id="transcript-title">The full transcript</h2>${video.transcript.map(entry=>`<article><span class="transcript-time">${entry.time}</span><div><h3>${escape(entry.title)}</h3><p>${escape(entry.text)}</p></div></article>`).join('')}</section>
 <div class="guide-next"><div><h2>Ready for the next step?</h2><p>Compare the plans, then talk to us about your setup.</p></div><div class="guide-actions"><a class="button" href="../../tv-packages/">Compare TV packages</a><a class="text-link lime" href="../${other.slug}/">${escape(other.name)}</a></div></div></main>`;
   await mkdir(path.join(root,'dist/guides',video.slug),{recursive:true});
-  await write(`dist/guides/${video.slug}/index.html`,chatLinks(head({pageTitle:video.name+' | QuickTV Pakage',pageDescription:video.seoDescription,url,prefix,graph})+sharedAt(header,prefix,'video-guides')+main+sharedAt(footer,prefix)+'</body></html>\n'));
+  await write(`dist/guides/${video.slug}/index.html`,chatLinks(head({pageTitle:'Watch: '+video.heading+' | QuickTV Pakage',pageDescription:video.seoDescription,url,prefix,graph})+sharedAt(header,prefix,'video-guides')+main+sharedAt(footer,prefix)+'</body></html>\n'));
 }
 const displayDate = date => new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(date+'T00:00:00Z'));
 const latestArticleDate = articles.map(article=>article.date).sort().at(-1);
@@ -147,7 +154,7 @@ await write('dist/404.html',chatLinks(head({pageTitle:'Page Not Found | QuickTV 
 const indexnow = JSON.parse(await read('src/indexnow.json'));
 await write(`dist/${indexnow.key}.txt`,indexnow.key);
 await write('dist/robots.txt',`User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`);
-const videoEntries=videos.map(video=>`  <url><loc>${origin}/guides/${video.slug}/</loc><video:video><video:thumbnail_loc>${origin}/assets/videos/${video.slug}.webp</video:thumbnail_loc><video:title>${escape(video.name)}</video:title><video:description>${escape(video.description)}</video:description><video:content_loc>${origin}/assets/videos/${video.slug}.mp4</video:content_loc><video:duration>24</video:duration><video:publication_date>${video.uploadDate}</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video></url>`);
+const videoEntries=videos.map(video=>`  <url><loc>${origin}/guides/${video.slug}/</loc><lastmod>${video.pageModified||video.uploadDate.slice(0,10)}</lastmod><video:video><video:thumbnail_loc>${origin}/assets/videos/${video.slug}.webp</video:thumbnail_loc><video:title>${escape(video.name)}</video:title><video:description>${escape(video.description)}</video:description><video:content_loc>${origin}/assets/videos/${video.slug}.mp4</video:content_loc><video:duration>24</video:duration><video:publication_date>${video.uploadDate}</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video></url>`);
 const pageEntries=[...allPages.map(page=>`  <url><loc>${origin}/${page.slug}/</loc></url>`),`  <url><loc>${origin}/blog/</loc><lastmod>${latestArticleDate}</lastmod></url>`,...articles.map(article=>`  <url><loc>${origin}/blog/${article.slug}/</loc><lastmod>${article.date}</lastmod></url>`)];
 await write('dist/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n  <url><loc>${origin}/</loc></url>\n${pageEntries.join('\n')}\n${videoEntries.join('\n')}\n</urlset>\n`);
 console.log(`Built ${order.length} homepage blocks, ${pages.length} navigation pages, ${videos.length} video guide pages, ${articles.length} articles and blog hub, robots.txt and sitemap.xml.`);
