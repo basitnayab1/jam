@@ -94,6 +94,7 @@ for(const page of allPages) {
   const url=`${origin}/${page.slug}/`;
   const breadcrumb={'@type':'BreadcrumbList','@id':url+'#breadcrumb',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:origin+'/'},{'@type':'ListItem',position:2,name:page.label,item:url}]};
   const webPage={'@type':page.schemaType||(page.slug==='video-guides'?'CollectionPage':'WebPage'),'@id':url+'#webpage',url,name:page.title,description:page.description,inLanguage:'en-GB',isPartOf:{'@id':website['@id']},breadcrumb:{'@id':breadcrumb['@id']},publisher:{'@id':org['@id']},about:{'@id':org['@id']}};
+  if(page.modified)webPage.dateModified=page.modified;
   const graph=[org,website,webPage,breadcrumb];
   if(page.slug==='tv-packages')graph.push(homeGraph.find(x=>x['@type']==='Service'));
   if(page.slug==='video-guides')graph.push({'@type':'ItemList',name:'QuickTV Pakage video guides',itemListElement:videos.map((video,i)=>({'@type':'ListItem',position:i+1,name:video.name,url:`${origin}/guides/${video.slug}/`}))});
@@ -156,6 +157,6 @@ const indexnow = JSON.parse(await read('src/indexnow.json'));
 await write(`dist/${indexnow.key}.txt`,indexnow.key);
 await write('dist/robots.txt',`User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`);
 const videoEntries=videos.map(video=>`  <url><loc>${origin}/guides/${video.slug}/</loc><lastmod>${video.pageModified||video.uploadDate.slice(0,10)}</lastmod><video:video><video:thumbnail_loc>${origin}/assets/videos/${video.slug}.webp</video:thumbnail_loc><video:title>${escape(video.name)}</video:title><video:description>${escape(video.description)}</video:description><video:content_loc>${origin}/assets/videos/${video.slug}.mp4</video:content_loc><video:duration>24</video:duration><video:publication_date>${video.uploadDate}</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video></url>`);
-const pageEntries=[...allPages.map(page=>`  <url><loc>${origin}/${page.slug}/</loc></url>`),`  <url><loc>${origin}/blog/</loc><lastmod>${latestArticleDate}</lastmod></url>`,...articles.map(article=>`  <url><loc>${origin}/blog/${article.slug}/</loc><lastmod>${article.modified||article.date}</lastmod></url>`)];
+const pageEntries=[...allPages.map(page=>`  <url><loc>${origin}/${page.slug}/</loc>${page.modified?`<lastmod>${page.modified}</lastmod>`:''}</url>`),`  <url><loc>${origin}/blog/</loc><lastmod>${latestArticleDate}</lastmod></url>`,...articles.map(article=>`  <url><loc>${origin}/blog/${article.slug}/</loc><lastmod>${article.modified||article.date}</lastmod></url>`)];
 await write('dist/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n  <url><loc>${origin}/</loc></url>\n${pageEntries.join('\n')}\n${videoEntries.join('\n')}\n</urlset>\n`);
 console.log(`Built ${order.length} homepage blocks, ${pages.length} navigation pages, ${videos.length} video guide pages, ${articles.length} articles and blog hub, robots.txt and sitemap.xml.`);

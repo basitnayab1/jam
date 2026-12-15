@@ -1,13 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url><loc>https://www.quicktvpakage.uk/</loc></url>
-  <url><loc>https://www.quicktvpakage.uk/tv-packages/</loc></url>
+  <url><loc>https://www.quicktvpakage.uk/tv-packages/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://www.quicktvpakage.uk/video-guides/</loc></url>
   <url><loc>https://www.quicktvpakage.uk/your-device/</loc></url>
-  <url><loc>https://www.quicktvpakage.uk/how-it-works/</loc></url>
-  <url><loc>https://www.quicktvpakage.uk/faqs/</loc></url>
+  <url><loc>https://www.quicktvpakage.uk/how-it-works/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://www.quicktvpakage.uk/faqs/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://www.quicktvpakage.uk/about/</loc></url>
-  <url><loc>https://www.quicktvpakage.uk/contact/</loc></url>
+  <url><loc>https://www.quicktvpakage.uk/contact/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://www.quicktvpakage.uk/privacy-policy/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://www.quicktvpakage.uk/terms-and-conditions/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://www.quicktvpakage.uk/refund-policy/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://www.quicktvpakage.uk/blog/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://www.quicktvpakage.uk/blog/how-to-choose-tv-package-uk/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://www.quicktvpakage.uk/blog/4k-vs-8k-tv-streaming-checklist/</loc><lastmod>2026-12-12</lastmod></url>

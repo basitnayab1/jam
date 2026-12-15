@@ -32,7 +32,7 @@
     window.gtag('js', new Date());
     const location = window.location.origin + window.location.pathname;
     const referrer = cleanUrl(document.referrer);
-    window.gtag('config', id, {send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false, page_location: location, page_referrer: referrer});
+    window.gtag('config', id, {send_page_view: false, cookie_expires: 15552000, cookie_update: false, allow_google_signals: false, allow_ad_personalization_signals: false, page_location: location, page_referrer: referrer});
     send('page_view', {page_location: location, page_referrer: referrer, page_title: document.title});
     const script = document.createElement('script');
     script.async = true;

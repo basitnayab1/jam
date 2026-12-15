@@ -11,6 +11,31 @@
     "label": "Contact",
     "schemaType": "ContactPage",
     "title": "Contact QuickTV Pakage | UK TV Package Enquiries",
-    "description": "Contact QuickTV Pakage on +44 7754 271228 by phone or WhatsApp. Ask about UK TV package prices, your device, included content and setup before ordering."
+    "description": "Contact QuickTV Pakage on +44 7754 271228 by phone or WhatsApp. Ask about UK TV package prices, your device, included content and setup before ordering.",
+    "modified": "2026-12-15"
+  },
+  {
+    "slug": "privacy-policy",
+    "label": "Privacy Policy",
+    "title": "Privacy Policy | QuickTV Pakage",
+    "description": "How QuickTV Pakage handles website visits, WhatsApp enquiries and optional Google Analytics. Read about cookie choices, personal data and privacy requests.",
+    "schemaType": "WebPage",
+    "modified": "2026-12-15"
+  },
+  {
+    "slug": "terms-and-conditions",
+    "label": "Terms And Conditions",
+    "title": "Terms And Conditions | QuickTV Pakage",
+    "description": "Read QuickTV Pakage terms for UK TV package enquiries, ordering, prices, device checks and manual renewal. Understand the details to confirm before paying.",
+    "schemaType": "WebPage",
+    "modified": "2026-12-15"
+  },
+  {
+    "slug": "refund-policy",
+    "label": "Cancellation And Refund Policy",
+    "title": "Cancellation And Refund Policy | QuickTV Pakage",
+    "description": "How to request a cancellation or refund from QuickTV Pakage, understand digital-content cancellation rights and report a problem with an existing order.",
+    "schemaType": "WebPage",
+    "modified": "2026-12-15"
   }
 ]

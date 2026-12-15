@@ -3,7 +3,8 @@
     "slug": "tv-packages",
     "label": "TV packages",
     "title": "UK TV Packages & Prices: 4K and 8K | QuickTV Pakage",
-    "description": "Compare four UK TV packages: 1, 6 or 12 months of 4K from £16, or 12 months of the 8K plan for £80. Check full prices and order on WhatsApp."
+    "description": "Compare four UK TV packages: 1, 6 or 12 months of 4K from £16, or 12 months of the 8K plan for £80. Check full prices and order on WhatsApp.",
+    "modified": "2026-12-15"
   },
   {
     "slug": "video-guides",
@@ -21,12 +22,14 @@
     "slug": "how-it-works",
     "label": "How it works",
     "title": "How to Order Your TV Package | QuickTV Pakage",
-    "description": "Learn how QuickTV Pakage orders work: choose a 4K or 8K plan, confirm your device and package details on WhatsApp, then arrange payment and setup."
+    "description": "Learn how QuickTV Pakage orders work: choose a 4K or 8K plan, confirm your device and package details on WhatsApp, then arrange payment and setup.",
+    "modified": "2026-12-15"
   },
   {
     "slug": "faqs",
     "label": "FAQs",
     "title": "TV Package FAQs: Pricing, Devices & Orders | QuickTV Pakage",
-    "description": "Find answers about QuickTV Pakage prices, 4K and 8K plans, device checks, connection limits and WhatsApp ordering, with links to the right next step."
+    "description": "Find answers about QuickTV Pakage prices, 4K and 8K plans, device checks, connection limits and WhatsApp ordering, with links to the right next step.",
+    "modified": "2026-12-15"
   }
 ]
